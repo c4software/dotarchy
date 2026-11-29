@@ -28,7 +28,7 @@
 #                         one), then start it and open it in a tmux window. herdr-app shows it
 #                         too: a space for its folder, a tab for it. The agents offered are
 #                         the ones installed among HERDR_AGENTS (the tmux
-#                         option @herdr_agents): claude codex pi omp opencode
+#                         option @herdr_agents): claude codex pi omp opencode agy
 #   herdr watch [socket]  follows the events of herdr-core: keeps the cache of
 #                         the sidebars and the ones on screen up to date, shows
 #                         a message on every tmux client and on the desktop when
@@ -420,7 +420,7 @@ tick() {
 # --- New agent ------------------------------------------------------------
 
 AGENTS="${HERDR_AGENTS:-$(tmux show -gqv @herdr_agents 2>/dev/null || true)}"
-AGENTS="${AGENTS:-claude codex pi omp opencode}"
+AGENTS="${AGENTS:-claude codex pi omp opencode agy}"
 
 # The agents to offer, one per line: machine (. here: read with a tab as
 # separator skips an empty first field), agent, label.
@@ -738,7 +738,10 @@ here() {
   done
   case "$a ${2:-}" in
     "codex exec"|"codex e"|"opencode run"|"claude mcp"|"claude config"|"claude update"|"claude doctor") exec "$@" ;;
+    # agy: --prompt is its print mode, and its subcommands are one-shot
+    "agy --prompt"|"agy acp"|"agy agent"|"agy agents"|"agy changelog"|"agy conversations"|"agy help"|"agy install"|"agy mcp"|"agy mic-serve"|"agy models"|"agy plugin"|"agy plugins"|"agy remote-control"|"agy update") exec "$@" ;;
   esac
+  [ "$a" = agy ] && for arg in "${@:2}"; do [ "$arg" = --prompt ] && exec "$@"; done
   [ "$a" = codex ] && set -- "$@" --no-daemon
   app_labels "" "$PWD"
   where="$(basename "$PWD")"; [ "$PWD" = "$HOME" ] && where="~"
@@ -972,6 +975,7 @@ icon() {
     pi)        printf '\033[35mπ' ;;
     omp*)      printf '\033[36m◆' ;;
     opencode*) printf '\033[33m⌬' ;;
+    agy*)      printf '\033[34m▲' ;;
     *)         printf '\033[2m›' ;;
   esac
   printf '\033[0m'

@@ -5,7 +5,7 @@
 # (Ctrl+\ detaches, the agent keeps running in herdr-core). Without
 # herdr-core, not interactive (a pipe) or a one-shot mode (-p, --help...),
 # the program runs as before. `command claude` skips it.
-for _herdr_agent in claude codex pi omp opencode; do
+for _herdr_agent in claude codex pi omp opencode agy; do
   eval "
     $_herdr_agent() {
       if [[ -x ~/.config/tmux/herdr && -t 0 && -t 1 ]] && (( \$+commands[herdr-core] )); then
