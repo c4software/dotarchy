@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Système : paquets de base, services coupés, modules noyau, logind, SDDM.
+# Système : paquets de base, services coupés, modules noyau, logind, SDDM, udev Espressif.
 SCRIPT_DIR="${SCRIPT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 
 sudo pacman -Sy --noconfirm wget
@@ -34,3 +34,10 @@ sudo systemctl kill -s HUP systemd-logind
 # Enable autologin
 sudo cp "$SCRIPT_DIR/configs/sddm-autologin.conf" /etc/sddm.conf.d/autologin.conf
 sudo sed -i "s/USERNAME$/$USER/" /etc/sddm.conf.d/autologin.conf
+
+# Ports série des cartes Espressif (303a) accessibles à la session active
+# (uaccess) : flash web (Chrome) et esptool sans groupe uucp. La règle suit
+# la carte quand elle repasse en bootloader et change de port.
+sudo cp "$SCRIPT_DIR/configs/70-espressif.rules" /etc/udev/rules.d/70-espressif.rules
+sudo udevadm control --reload
+sudo udevadm trigger --subsystem-match=tty

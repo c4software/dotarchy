@@ -1,0 +1,4 @@
+# Cartes Espressif (ESP32-S3/C3/C6 en USB natif, ex. Heltec V4) : port série
+# ouvrable par l'utilisateur de la session active (flash depuis Chrome/Web
+# Serial, esptool) sans être dans le groupe uucp.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", TAG+="uaccess"
