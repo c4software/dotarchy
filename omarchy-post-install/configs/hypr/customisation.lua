@@ -31,6 +31,12 @@ dofile(os.getenv("HOME") .. "/.config/omarchy/plugins/vbrosseau.alttab/omarchy-p
 hl.unbind("SUPER + SLASH")
 hl.unbind("SUPER + ALT + SLASH")
 
+-- Gestionnaire de fichiers : Strata à la place de Folio (stock : { omarchy = "files" / "files-cwd" }).
+hl.unbind("SUPER + SHIFT + F")
+hl.unbind("SUPER + ALT + SHIFT + F")
+o.bind("SUPER + SHIFT + F", "File manager", "setsid uwsm-app -- strata")
+o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", "setsid uwsm-app -- strata \"$(omarchy-cmd-terminal-cwd)\"")
+
 o.bind("ALT + UP", "Full width", "omarchy-expand-full-width")
 o.bind("ALT + DOWN", "Full width", "omarchy-expand-full-width")
 o.window({ fullscreen = 1 }, { border_color = "rgb(FF0000) rgb(880808)" })
