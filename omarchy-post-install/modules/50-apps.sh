@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Applications : terminaux, Neovim, OnlyOffice.
+# Applications : terminaux, Neovim, OnlyOffice, Spotify.
 SCRIPT_DIR="${SCRIPT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 COMMON="$SCRIPT_DIR/../common-no-omarchy"
 
@@ -31,3 +31,9 @@ elif grep -q '^\[General\]' "$oo_conf"; then
 else
   printf '[General]\ntitlebar=system\n' | cat - "$oo_conf" > "$oo_conf.new" && mv "$oo_conf.new" "$oo_conf"
 fi
+
+# Spotify en Wayland natif (lu par /usr/bin/spotify). En XWayland, avec
+# force_zero_scaling, il se dimensionne sur GDK_SCALE : l'environnement systemd
+# peut garder 2 (valeur pour l'écran du portable) et tout s'affiche en double
+# sur un écran à l'échelle 1. En Wayland, l'échelle suit chaque écran.
+cp "$SCRIPT_DIR/configs/spotify-flags.conf" ~/.config/spotify-flags.conf
