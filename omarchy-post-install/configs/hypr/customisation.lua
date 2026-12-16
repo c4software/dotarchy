@@ -1,8 +1,8 @@
 -- Migré depuis customisation.conf
 
 -- Monitors
-hl.monitor({ output = "eDP-1", mode = "2880x1920@60", position = "auto", scale = 2 })
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+-- hl.monitor({ output = "eDP-1", mode = "2880x1920@60", position = "auto", scale = 2 })
+-- hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 -- Stock monitors sets GDK_SCALE=2 for retina displays; override it back to 1
 hl.env("GDK_SCALE", "1")
 
@@ -24,7 +24,7 @@ hl.gesture({ fingers = 3, direction = "vertical", action = "fullscreen", mode = 
 -- as an additive rule — the stock rule is kept as-is.
 
 -- Bindings — added
-dofile(os.getenv("HOME") .. "/.config/omarchy/plugins/vbrosseau.alttab/omarchy-plugin/alttab-bindings.lua")
+pcall(dofile, os.getenv("HOME") .. "/.config/omarchy/plugins/vbrosseau.alttab/omarchy-plugin/alttab-bindings.lua")
 
 -- Was: unbind SUPER, code:61 / SUPER ALT, code:61 — the Lua defaults now bind
 -- monitor scaling by keysym (SLASH) instead of keycode.
@@ -99,7 +99,8 @@ o.bind("ALT + SHIFT + code:13", nil, "omarchy-menu summon capture")
 local stock_exec_cmd = hl.exec_cmd
 hl.exec_cmd = function(cmd, opts, ...)
 	if
-		cmd == "omarchy-agent"
+		type(cmd) == "string"
+		and cmd:match("^omarchy%-agent")
 		and opts
 		and type(opts.workspace) == "string"
 		and opts.workspace:find("^special:qconsole")
@@ -110,6 +111,10 @@ hl.exec_cmd = function(cmd, opts, ...)
 end
 
 -- Console Quake sur Super + $ (Super + ~ est peu accessible en bépo).
+-- La stock lie code:49 (touche à gauche du 1), qui est aussi $ en bépo : sans
+-- ces unbind, les deux bascules se déclenchent et s'annulent.
+hl.unbind("SUPER + code:49")
+hl.unbind("SUPER + SHIFT + code:49")
 o.bind("SUPER + dollar", "Toggle Quake console", hl.dsp.workspace.toggle_special("qconsole"))
 o.bind(
 	"SUPER + SHIFT + dollar",
