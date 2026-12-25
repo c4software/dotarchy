@@ -1,0 +1,30 @@
+#!/usr/bin/perl
+# setsid pour macOS : lance une commande dans une nouvelle session.
+# -f / --fork : en arrière-plan, comme celui d'util-linux.
+use strict;
+use warnings;
+use POSIX ();
+
+my $fork = 0;
+while (@ARGV && $ARGV[0] =~ /^-/) {
+    my $opt = shift @ARGV;
+    last if $opt eq '--';
+    if ($opt eq '-f' || $opt eq '--fork') { $fork = 1 }
+    else { die "setsid: option non gérée : $opt\n" }
+}
+die "usage: setsid [-f] commande [arguments]\n" unless @ARGV;
+
+# setsid() échoue pour un chef de groupe : il faut alors un fils
+if ($fork || getpgrp() == $$) {
+    my $pid = fork();
+    die "setsid: fork: $!\n" unless defined $pid;
+    if ($pid) {
+        exit 0 if $fork;
+        waitpid($pid, 0);
+        exit($? & 127 ? 128 + ($? & 127) : $? >> 8);
+    }
+}
+POSIX::setsid() != -1 or die "setsid: $!\n";
+{ no warnings 'exec'; exec { $ARGV[0] } @ARGV }
+print STDERR "setsid: $ARGV[0]: $!\n";
+POSIX::_exit(127);

@@ -1,0 +1,20 @@
+#!/bin/sh
+# notify-send pour macOS : notification par osascript. Les options sont
+# acceptées, seul le nom de l'application (-a) sert ; pas d'action au clic.
+app=
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -a) app="$2"; shift 2 ;;
+    -u|-A|-t|-i|-c|-h|-r) shift 2 ;;
+    --) shift; break ;;
+    -*) shift ;;
+    *) break ;;
+  esac
+done
+[ $# -gt 0 ] || { echo "usage: notify-send [options] titre [texte]" >&2; exit 1; }
+# Textes passés en arguments, jamais dans le code AppleScript
+exec osascript - "$1" "${2:-}" "$app" >/dev/null <<'AS'
+on run argv
+  display notification (item 2 of argv) with title (item 1 of argv) subtitle (item 3 of argv)
+end run
+AS

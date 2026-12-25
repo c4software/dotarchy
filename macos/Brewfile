@@ -1,0 +1,67 @@
+# Socle et applications. Les modules desktop, android, ai-agents et containers
+# installent eux-mêmes ce qui leur est propre.
+
+# Shell. bash : celui de macOS (3.2) est trop vieux pour le script tmux herdr.
+# coreutils (timeout, tac), flock et fswatch : commandes attendues par la
+# config zsh / tmux partagée.
+brew "bash"
+brew "coreutils"
+brew "flock"
+brew "fswatch"
+brew "gum"
+brew "herdr"
+brew "mise"
+brew "rsync"
+brew "starship"
+brew "tmux"
+brew "wget"
+brew "zsh-completions"
+
+# Outils en ligne de commande
+brew "bat"
+brew "btop"
+brew "eza"
+brew "fastfetch"
+brew "fd"
+brew "ffmpeg"
+brew "fzf"
+brew "git"
+brew "htop"
+brew "imagemagick"
+brew "jq"
+brew "k9s"
+brew "lazydocker"
+brew "lazygit"
+brew "midnight-commander"
+brew "ncdu"
+brew "ripgrep"
+brew "unar" # remplace unrar, retiré de Homebrew
+brew "zoxide"
+
+# Développement
+brew "bun"
+brew "luarocks"
+brew "neovim"
+brew "php"
+brew "pnpm"
+brew "tree-sitter-cli"
+
+# Applications
+cask "ghostty"
+cask "google-chrome"
+cask "jetbrains-toolbox"
+cask "onlyoffice"
+cask "postman"
+cask "signal"
+cask "spotify"
+cask "telegram"
+cask "visual-studio-code"
+
+# Fonts
+cask "font-caskaydia-cove-nerd-font"
+cask "font-fontawesome"
+cask "font-ia-writer-duo"
+cask "font-jetbrains-mono-nerd-font"
+cask "font-noto-sans"
+cask "font-noto-sans-cjk"
+cask "font-noto-serif"

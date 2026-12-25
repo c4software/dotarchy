@@ -1,56 +1,43 @@
-# Installation de Homebrew
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+#!/usr/bin/env bash
+# Post-install macOS : lance les modules de modules/ dans l'ordre de leur numéro.
+#
+#   ./setup.sh                    tous les modules
+#   ./setup.sh apps ai-agents     seulement ceux-là (nom sans numéro ni .sh)
+#   ./setup.sh --list             liste les modules
+#
+# Un module peut aussi se lancer seul : ./modules/50-apps.sh
+# Une commande en échec n'arrête pas la suite. Relançable.
 
-# Installation des applications
-brew tap oven-sh/bun
-brew install mc bash lazygit neovim unrar htop bun php pnpm lazydocker git fzf zoxide eza bash-completion bat fd ripgrep jq
+MACOS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# Setup PNPM
-pnpm add -g corepack
-pnpm env use --global lts
+name_of() { local n=${1##*/}; n=${n%.sh}; echo "${n#[0-9]*-}"; }
 
-# No Hide Delay Dock
-defaults write com.apple.dock autohide -bool true 
-defaults write com.apple.dock autohide-delay -int 0
-defaults write com.apple.dock autohide-time-modifier -float 0.2
-killall Dock
+modules=("$MACOS_DIR"/modules/[0-9]*.sh)
 
-# Installation d'applications supplémentaires
-brew install --cask orbstack
-brew install --cask visual-studio-code
-brew install --cask postman
-brew install --cask google-chrome
-brew install --cask ghostty
-brew install --cask kitty
-brew install --cask jetbrains-toolbox
-brew install --cask telegram
-brew install --cask signal-desktop
+if [ "${1:-}" = --list ]; then
+  for m in "${modules[@]}"; do
+    printf '%-12s %s\n' "$(name_of "$m")" "$(sed -n '2s/^# //p' "$m")"
+  done
+  exit 0
+fi
 
-# Installation des fonts
-brew tap homebrew/cask-fonts
-brew install --cask \
-  font-fontawesome \
-  font-cascadia-code-nerd-font \
-  font-ia-writer-duospace \
-  font-noto \
-  font-noto-emoji \
-  font-jetbrains-mono-nerd-font \
-  font-noto-sans-cjk \
-  font-noto-sans \
-  font-noto-serif
+[ "$(uname -s)" = Darwin ] || { echo "Ce setup est pour macOS." >&2; exit 1; }
 
-# Set bash as default shell
-chsh -s /bin/bash
+selected=()
+if [ $# -eq 0 ]; then
+  selected=("${modules[@]}")
+else
+  for want in "$@"; do
+    found=
+    for m in "${modules[@]}"; do
+      if [ "$(name_of "$m")" = "$want" ]; then selected+=("$m"); found=1; fi
+    done
+    [ -n "$found" ] || { echo "Module inconnu : $want (./setup.sh --list)" >&2; exit 1; }
+  done
+fi
 
-# Install Neovim + LazyVim (https://lazyvim.org/)
-echo -e "Installing Neovim + LazyVim"
-sudo pacman -S --noconfirm --needed neovim luarocks tree-sitter-cli
-rm -rf ~/.config/nvim
-git clone https://github.com/LazyVim/starter ~/.config/nvim
-cp -R "$SCRIPT_DIR/../../../common/config/nvim/"* ~/.config/nvim/
-rm -rf ~/.config/nvim/.git
-echo "vim.opt.relativenumber = false" >>~/.config/nvim/lua/config/options.lua
-
-# Ajout des keymaps dans ~/.config/nvim/lua/config/keymaps.lua
-# vim.keymap.set("n", "gb", "<C-^>", { desc = "Go to previous buffer" })
-echo 'vim.keymap.set("n", "gb", "<C-^>", { desc = "Go to previous buffer" })' >>~/.config/nvim/lua/config/keymaps.lua
+for m in "${selected[@]}"; do
+  name="$(name_of "$m")"
+  printf '\n\033[1;34m==> %s\033[0m\n' "$name"
+  bash "$m" || echo "⚠ module $name : code de sortie $?" >&2
+done

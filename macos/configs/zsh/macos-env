@@ -1,0 +1,14 @@
+# macOS : chargé en premier par ~/.zshrc, avant la config partagée.
+
+# Homebrew : /opt/homebrew sur Apple Silicon, /usr/local sur Intel
+for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  [[ -x $_brew ]] && { eval "$($_brew shellenv)"; break }
+done
+unset _brew
+
+# Complétions, avant le compinit de zsh/shell
+[[ -n $HOMEBREW_PREFIX ]] && fpath=($HOMEBREW_PREFIX/share/zsh-completions $HOMEBREW_PREFIX/share/zsh/site-functions $fpath)
+
+# Valeurs que zsh/envs prendrait sinon d'Omarchy ou de /etc/locale.conf
+export BROWSER="${BROWSER:-open}"
+export LANG="${LANG:-fr_FR.UTF-8}"

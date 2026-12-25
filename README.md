@@ -29,6 +29,8 @@ cd ~/dotarchy
 
 This script detects your distribution (`pacman` → Arch, `$OSTYPE == darwin` → macOS) and launches the appropriate setup process.
 
+On a Mac, run `./macos/setup.sh` instead: see [macos/README.md](./macos/README.md).
+
 ### Update configuration files only
 
 To update only the configuration files without installing packages, you can run `update.sh`:

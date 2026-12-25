@@ -1,0 +1,89 @@
+# AeroSpace : raccourcis de omarchy-post-install/configs/hypr/customisation.lua.
+# https://nikitabobko.github.io/AeroSpace/guide
+#
+# Super (Hyprland) devient Cmd + Ctrl : Cmd seul est pris par les applications.
+# Les raccourcis Alt sont les mêmes que sous Hyprland. Alt + ←/→ ne saute donc
+# plus de mot en mot dans les champs de texte.
+
+config-version = 2
+start-at-login = true
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+
+# Présents même vides : Alt + ←/→ les parcourt tous
+persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
+
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+gaps.inner.horizontal = 8
+gaps.inner.vertical = 8
+gaps.outer.left = 8
+gaps.outer.bottom = 8
+gaps.outer.top = 8
+gaps.outer.right = 8
+
+# AeroSpace nomme les touches par leur place en qwerty. Les chiffres tombent
+# donc juste en bépo, sans Maj ; les lettres utilisées sont redéfinies ici.
+[key-mapping]
+preset = 'qwerty'
+
+[key-mapping.key-notation-to-key-code]
+bepoT = 'j'
+bepoJ = 'p'
+
+[mode.main.binding]
+# Bureau précédent / suivant, avec bouclage
+alt-left = 'workspace --wrap-around prev'
+alt-right = 'workspace --wrap-around next'
+cmd-ctrl-alt-left = 'move-node-to-workspace --focus-follows-window --wrap-around prev'
+cmd-ctrl-alt-right = 'move-node-to-workspace --focus-follows-window --wrap-around next'
+
+# Pleine largeur
+alt-up = 'fullscreen'
+alt-down = 'fullscreen'
+
+# Taille
+alt-shift-right = 'resize width +50'
+alt-shift-left = 'resize width -50'
+alt-shift-up = 'resize height -50'
+alt-shift-down = 'resize height +50'
+
+# Focus et déplacement (Super + flèches, Super + Maj + flèches)
+cmd-ctrl-left = 'focus left'
+cmd-ctrl-down = 'focus down'
+cmd-ctrl-up = 'focus up'
+cmd-ctrl-right = 'focus right'
+cmd-ctrl-shift-left = 'move left'
+cmd-ctrl-shift-down = 'move down'
+cmd-ctrl-shift-up = 'move up'
+cmd-ctrl-shift-right = 'move right'
+
+# Super + T : flottant ou en tuile. Super + J : sens du partage.
+cmd-ctrl-bepoT = 'layout floating tiling'
+cmd-ctrl-bepoJ = 'layout tiles horizontal vertical'
+
+# Terminal
+cmd-ctrl-enter = 'exec-and-forget open -na Ghostty'
+
+# Bureau N, et y envoyer la fenêtre
+cmd-ctrl-1 = 'workspace 1'
+cmd-ctrl-2 = 'workspace 2'
+cmd-ctrl-3 = 'workspace 3'
+cmd-ctrl-4 = 'workspace 4'
+cmd-ctrl-5 = 'workspace 5'
+cmd-ctrl-6 = 'workspace 6'
+cmd-ctrl-7 = 'workspace 7'
+cmd-ctrl-8 = 'workspace 8'
+cmd-ctrl-9 = 'workspace 9'
+cmd-ctrl-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
+cmd-ctrl-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
+cmd-ctrl-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
+cmd-ctrl-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
+cmd-ctrl-shift-5 = 'move-node-to-workspace --focus-follows-window 5'
+cmd-ctrl-shift-6 = 'move-node-to-workspace --focus-follows-window 6'
+cmd-ctrl-shift-7 = 'move-node-to-workspace --focus-follows-window 7'
+cmd-ctrl-shift-8 = 'move-node-to-workspace --focus-follows-window 8'
+cmd-ctrl-shift-9 = 'move-node-to-workspace --focus-follows-window 9'
