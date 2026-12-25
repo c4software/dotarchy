@@ -37,6 +37,7 @@ else
 fi
 
 for m in "${selected[@]}"; do
-  printf '\n\033[1;34m==> %s\033[0m\n' "$(name_of "$m")"
-  bash "$m" || echo "⚠ module $(name_of "$m") : code de sortie $?" >&2
+  name="$(name_of "$m")"
+  printf '\n\033[1;34m==> %s\033[0m\n' "$name"
+  bash "$m" || echo "⚠ module $name : code de sortie $?" >&2
 done
