@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Post-install macOS : lance les modules de modules/ dans l'ordre de leur numéro.
 #
-#   ./setup.sh                    tous les modules
+#   ./setup.sh                    menu : choisir les modules (gum, installé d'abord)
+#   ./setup.sh --all              tous les modules, sans menu
 #   ./setup.sh apps ai-agents     seulement ceux-là (nom sans numéro ni .sh)
 #   ./setup.sh --list             liste les modules
 #
@@ -24,8 +25,21 @@ fi
 [ "$(uname -s)" = Darwin ] || { echo "Ce setup est pour macOS." >&2; exit 1; }
 
 selected=()
-if [ $# -eq 0 ]; then
+if [ "${1:-}" = --all ]; then
   selected=("${modules[@]}")
+elif [ $# -eq 0 ]; then
+  # Le menu a besoin de gum, et gum de Homebrew : les deux d'abord
+  source "$MACOS_DIR/lib.sh"
+  install_brew || exit 1
+  need_brew gum
+  choice="$(for m in "${modules[@]}"; do
+    printf '%-12s %s\n' "$(name_of "$m")" "$(sed -n '2s/^# //p' "$m")"
+  done | gum choose --no-limit --selected='*' --height=15 \
+    --header='Modules à installer (Tab ou x : cocher, Ctrl+A : tout, Entrée : valider)')" || { echo "Annulé."; exit 1; }
+  for m in "${modules[@]}"; do
+    if printf '%s\n' "$choice" | grep -q "^$(name_of "$m") "; then selected+=("$m"); fi
+  done
+  [ ${#selected[@]} -gt 0 ] || { echo "Aucun module choisi."; exit 0; }
 else
   for want in "$@"; do
     found=

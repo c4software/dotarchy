@@ -14,8 +14,21 @@ load_brew() {
   return 1
 }
 
+install_brew() {
+  load_brew && return 0
+  # Installe aussi les Command Line Tools d'Apple (git, compilateur)
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  load_brew || { echo "Homebrew n'est pas installé." >&2; return 1; }
+}
+
+# need_brew [formule…] : Homebrew, et ces formules si leur commande manque
+# (module homebrew non choisi)
 need_brew() {
+  local f
   load_brew || { echo "Homebrew manque : ./setup.sh homebrew d'abord." >&2; exit 1; }
+  for f in "$@"; do
+    command -v "$f" >/dev/null 2>&1 || brew install "$f" || exit 1
+  done
 }
 
 # put <source> <destination> : copie ; un fichier différent déjà en place est

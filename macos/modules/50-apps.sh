@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Applications : Ghostty, Neovim (LazyVim), alias git, Node.
 source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
-need_brew
+need_brew mise
 
 # Ghostty : config partagée, plus macos.conf chargé après elle
 ghostty="$(mktemp)"

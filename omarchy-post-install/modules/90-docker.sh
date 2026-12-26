@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-# Lancé avec tous les modules (./setup.sh sans argument) : seulement si on le
+# Lancé avec tous les modules (./setup.sh --all, ou menu sans rien décocher) : seulement si on le
 # demande. Lancé explicitement (./setup.sh docker ou seul) : directement.
 if [[ ${DOTARCHY_SETUP_ALL:-} == 1 ]] && ! gum confirm --default=false "Installer Docker rootless (docker sans sudo) ?"; then
   exit 0

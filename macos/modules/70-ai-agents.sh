@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Agents IA : Claude Code, Codex, opencode, pi, omp, et leur configuration llm-proxy.
 source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
-need_brew
+need_brew mise gum jq
 
 brew install --cask claude-code codex
 brew install opencode

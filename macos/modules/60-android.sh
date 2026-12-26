@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Android : CLI, adb/fastboot du SDK, Java, Gradle, scrcpy.
 source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
-need_brew
+need_brew mise gum
 
 # Comme sous Omarchy, une source par outil : adb et fastboot sont ceux du SDK
 # (~/Library/Android/sdk, celui d'Android Studio), le reste vient de mise.

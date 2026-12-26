@@ -3,12 +3,13 @@
 Équivalent de `omarchy-post-install` pour un Mac.
 
 ```bash
-./macos/setup.sh                    # tous les modules
+./macos/setup.sh                    # menu : choisir les modules
+./macos/setup.sh --all              # tous les modules, sans menu
 ./macos/setup.sh shell keyboard     # seulement ceux-là
 ./macos/setup.sh --list             # liste les modules
 ```
 
-Sur un Mac neuf, lancer ce script directement : le `setup.sh` à la racine demande `gum`, que le module `homebrew` installe. `git clone` propose d'installer les Command Line Tools d'Apple s'ils manquent.
+Sur un Mac neuf, lancer ce script directement : le `setup.sh` à la racine demande `gum`, alors que celui-ci installe Homebrew et `gum` avant d'afficher le menu. `git clone` propose d'installer les Command Line Tools d'Apple s'ils manquent.
 
 Les modules se relancent sans risque. Un `~/.zshrc`, ou une config Ghostty, tmux ou AeroSpace différente déjà en place, est gardé une fois en `.bak`.
 
