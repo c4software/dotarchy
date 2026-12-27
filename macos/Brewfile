@@ -1,5 +1,5 @@
-# Socle et applications. Les modules desktop, android, ai-agents et containers
-# installent eux-mêmes ce qui leur est propre.
+# Socle et applications. Les modules shortcuts, aerospace, android, ai-agents et
+# containers installent eux-mêmes ce qui leur est propre.
 
 # Shell. bash : celui de macOS (3.2) est trop vieux pour le script tmux herdr.
 # coreutils (timeout, tac), flock et fswatch : commandes attendues par la

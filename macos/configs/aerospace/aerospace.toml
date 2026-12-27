@@ -65,8 +65,8 @@ cmd-ctrl-shift-right = 'move right'
 cmd-ctrl-bepoT = 'layout floating tiling'
 cmd-ctrl-bepoJ = 'layout tiles horizontal vertical'
 
-# Terminal
-cmd-ctrl-enter = 'exec-and-forget open -na Ghostty'
+# Terminal : déjà pris par le module shortcuts (Hammerspoon). À activer sans lui.
+# cmd-ctrl-enter = 'exec-and-forget open -na Ghostty'
 
 # Bureau N, et y envoyer la fenêtre
 cmd-ctrl-1 = 'workspace 1'

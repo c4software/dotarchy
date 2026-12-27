@@ -4,26 +4,37 @@
 
 ```bash
 ./macos/setup.sh                    # menu : choisir les modules
-./macos/setup.sh --all              # tous les modules, sans menu
+./macos/setup.sh --all              # tous les modules actifs par défaut, sans menu
 ./macos/setup.sh shell keyboard     # seulement ceux-là
 ./macos/setup.sh --list             # liste les modules
 ```
 
 Sur un Mac neuf, lancer ce script directement : le `setup.sh` à la racine demande `gum`, alors que celui-ci installe Homebrew et `gum` avant d'afficher le menu. `git clone` propose d'installer les Command Line Tools d'Apple s'ils manquent.
 
-Les modules se relancent sans risque. Un `~/.zshrc`, ou une config Ghostty, tmux ou AeroSpace différente déjà en place, est gardé une fois en `.bak`.
+Les modules se relancent sans risque. Un `~/.zshrc`, ou une config Ghostty, tmux, Hammerspoon ou AeroSpace différente déjà en place, est gardé une fois en `.bak`.
 
 ## À faire à la main
 
 - **Bépo Dev** : rouvrir la session, puis Réglages Système → Clavier → Méthodes de saisie.
-- **AeroSpace** et **Ghostty** (console Quake) : les autoriser dans Réglages Système → Confidentialité et sécurité → Accessibilité.
+- **Ghostty** (console Quake), et **AeroSpace** si installé : les autoriser dans Réglages Système → Confidentialité et sécurité → Accessibilité.
 - **Tailscale** : l'ouvrir et autoriser son extension système et sa configuration VPN. Avec Headscale : `tailscale login --login-server=https://<serveur>`.
 - **Slack** et **Seafile** : se connecter, choisir les bibliothèques Seafile à synchroniser.
 - **Android** : installer Android Studio depuis JetBrains Toolbox, pour le SDK.
 
 ## Raccourcis
 
-Super (Hyprland) devient Cmd + Ctrl.
+Super (Hyprland) devient Cmd + Ctrl. Module `shortcuts` (Hammerspoon, sans gestion des fenêtres) et Ghostty :
+
+| Raccourci | Action |
+| --- | --- |
+| Cmd + Ctrl + Entrée | Ghostty |
+| Cmd + Ctrl + B | Nouvelle fenêtre Chrome |
+| Cmd + Ctrl + Maj + F | Finder |
+| Cmd + $ | Console Quake |
+
+### AeroSpace (désactivé par défaut)
+
+Tuiles et bureaux comme sous Hyprland. Décoché dans le menu et ignoré par `--all` : le cocher, ou lancer `./macos/setup.sh aerospace`. S'il est déjà installé, décocher le module ne l'arrête pas : `brew uninstall --cask aerospace`.
 
 | Raccourci | Action |
 | --- | --- |
@@ -35,8 +46,6 @@ Super (Hyprland) devient Cmd + Ctrl.
 | Cmd + Ctrl + 1 à 9 | Bureau N (avec Maj : y envoyer la fenêtre) |
 | Cmd + Ctrl + T | Flottant / en tuile |
 | Cmd + Ctrl + J | Sens du partage |
-| Cmd + Ctrl + Entrée | Ghostty |
-| Cmd + $ | Console Quake |
 
 ## Config partagée
 

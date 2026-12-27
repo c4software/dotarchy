@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Bureau : AeroSpace (tuiles et raccourcis proches d'Hyprland).
+# AeroSpace : fenêtres en tuiles, bureaux et raccourcis proches d'Hyprland.
+# Désactivé par défaut
 source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 need_brew
 
