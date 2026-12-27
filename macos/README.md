@@ -47,6 +47,15 @@ Tuiles et bureaux comme sous Hyprland. Décoché dans le menu et ignoré par `--
 | Cmd + Ctrl + T | Flottant / en tuile |
 | Cmd + Ctrl + J | Sens du partage |
 
+## Interface sobre (désactivé par défaut)
+
+Module `simple-ui`, à cocher dans le menu ou avec `./macos/setup.sh simple-ui` : transparence et animations réduites, barres latérales non flottantes, fenêtres moins arrondies, captures de fenêtre sans ombre. Pour revenir en arrière : `./macos/modules/47-simple-ui.sh undo`.
+
+- **Transparence et animations** : macOS protège ces deux réglages. Si le terminal n'a pas l'accès complet au disque, le module ouvre Réglages Système → Accessibilité pour les cocher à la main.
+- **Liquid Glass** devient opaque, il ne disparaît pas : Apple a retiré le réglage qui le coupait en 26.1.
+- **Ombre des fenêtres** : pas de réglage connu sans désactiver une partie de SIP, donc laissée en place.
+- Les arrondis et les barres latérales passent par des réglages non documentés, ignorés par certaines applications.
+
 ## Config partagée
 
 zsh, tmux et Neovim viennent de `common-no-omarchy`, sans modification. `configs/zsh/macos-env` est chargé avant la config zsh partagée, `configs/zsh/macos` après, pour redéfinir ce qui dépend de Linux. `bin/` fournit `wl-copy`, `setsid` et `notify-send`, appelés par les scripts partagés.
