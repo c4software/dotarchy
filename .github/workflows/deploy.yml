@@ -19,10 +19,12 @@ jobs:
           submodules: true
           fetch-depth: 0
 
+      # Version fixée : avec "latest", chaque API retirée de Hugo casse le thème book.
+      # Pour en changer, vérifier d'abord le build avec la nouvelle version.
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: "latest"
+          hugo-version: "0.173.1"
           extended: true
 
       # Hugo >= 0.170 n'embarque plus LibSass : css.Sass (thème book) exige Dart Sass dans le PATH

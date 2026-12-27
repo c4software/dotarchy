@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ default .Site.Language.Lang .Site.LanguageCode  }}" dir="{{ default " ltr" .Site.Language.LanguageDirection }}">
+<html lang="{{ default .Site.Language.Lang .Site.Language.Locale  }}" dir="{{ default "ltr" .Site.Language.Direction }}">
 
 <head>
   {{ partial "docs/html-head" . }}
@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-fork-ribbon-css/0.2.3/gh-fork-ribbon.min.css" />
 </head>
 
-<body dir="{{ default " ltr" .Site.Language.LanguageDirection }}" class="book-kind-{{ .Kind }} book-type-{{ .Type }} book-layout-{{ .Layout }}">
+<body dir="{{ default "ltr" .Site.Language.Direction }}" class="book-kind-{{ .Kind }} book-type-{{ .Type }} book-layout-{{ .Layout }}">
 
 
   <a class="github-fork-ribbon fixed" href="https://github.com/c4software/dotarchy" data-ribbon="Fork me on GitHub" title="Fork me on GitHub">Fork me on GitHub</a>
