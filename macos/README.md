@@ -17,6 +17,8 @@ Les modules se relancent sans risque. Un `~/.zshrc`, ou une config Ghostty, tmux
 
 - **Bépo Dev** : rouvrir la session, puis Réglages Système → Clavier → Méthodes de saisie.
 - **AeroSpace** et **Ghostty** (console Quake) : les autoriser dans Réglages Système → Confidentialité et sécurité → Accessibilité.
+- **Tailscale** : l'ouvrir et autoriser son extension système et sa configuration VPN. Avec Headscale : `tailscale login --login-server=https://<serveur>`.
+- **Slack** et **Seafile** : se connecter, choisir les bibliothèques Seafile à synchroniser.
 - **Android** : installer Android Studio depuis JetBrains Toolbox, pour le SDK.
 
 ## Raccourcis

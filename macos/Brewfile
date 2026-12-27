@@ -52,8 +52,11 @@ cask "google-chrome"
 cask "jetbrains-toolbox"
 cask "onlyoffice"
 cask "postman"
+cask "seafile-client"
 cask "signal"
+cask "slack"
 cask "spotify"
+cask "tailscale-app" # application et commande tailscale ; demande le mot de passe
 cask "telegram"
 cask "visual-studio-code"
 
