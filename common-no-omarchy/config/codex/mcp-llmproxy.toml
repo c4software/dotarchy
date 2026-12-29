@@ -6,7 +6,7 @@
 # LLM_PROXY_API_KEY (~/.config/llm-proxy.key, posée par llm-proxy-key ;
 # "unused" suffit, proxy ouvert).
 [mcp_servers.llmproxy]
-url = "http://llmproxy/mcp"
+url = "https://llmproxy.example/mcp"
 bearer_token_env_var = "LLM_PROXY_API_KEY"
 # Approuvés d'office : ces outils s'exécutent SUR LE PROXY, pas sur le
 # poste. Sans cela, `codex exec` — qui ne peut rien demander — refuse

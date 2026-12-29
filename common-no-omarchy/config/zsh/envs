@@ -13,6 +13,9 @@ export BROWSER="${BROWSER:-omarchy-launch-browser}"
 [ -r ~/.config/llm-proxy.key ] && export LLM_PROXY_API_KEY="$(<~/.config/llm-proxy.key)"
 export LLM_PROXY_API_KEY="${LLM_PROXY_API_KEY:-unused}"
 export LLM_PROXY_KEY="$LLM_PROXY_API_KEY"
+# Son adresse, lue par les extensions llm-proxy.ts de pi, omp et opencode, par
+# gufo-media.ts et par llm-proxy-key.
+export LLM_PROXY_URL="${LLM_PROXY_URL:-https://llmproxy.example}"
 
 export MANROFFOPT="-c"
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"

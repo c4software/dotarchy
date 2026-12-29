@@ -11,7 +11,7 @@
 #   llm-proxy-key --remove   retire la clé (retour à « unused »)
 set -euo pipefail
 
-ENDPOINT="${LLM_PROXY_URL:-http://llmproxy}"
+ENDPOINT="${LLM_PROXY_URL:-https://llmproxy.example}"
 ENDPOINT="${ENDPOINT%/}"
 KEYFILE="${LLM_PROXY_KEYFILE:-$HOME/.config/llm-proxy.key}"
 
