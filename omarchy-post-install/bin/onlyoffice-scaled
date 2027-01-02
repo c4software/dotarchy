@@ -1,0 +1,7 @@
+#!/bin/sh
+# Lance OnlyOffice (XWayland, sans mise à l'échelle par Hyprland à cause de
+# xwayland:force_zero_scaling) avec l'échelle de l'écran actif.
+scale=$(hyprctl -j monitors 2>/dev/null | jq -r '[.[] | select(.focused)][0].scale // empty' 2>/dev/null)
+[ -n "$scale" ] || scale=1
+scale=$(printf '%.2f' "$scale" | sed 's/\.\?0*$//')
+exec /usr/bin/onlyoffice-desktopeditors --force-scale="$scale" "$@"

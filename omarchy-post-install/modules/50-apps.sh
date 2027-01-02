@@ -16,6 +16,10 @@ cp "$COMMON/config/nvim/lua/config/keymaps.lua" ~/.config/nvim/lua/config/keymap
 # Fichiers cachés (.env, .gitignore, …) visibles par défaut dans Neo-tree et le picker Snacks
 cp "$COMMON/config/nvim/lua/plugins/neo-tree-dotfiles.lua" "$COMMON/config/nvim/lua/plugins/snacks-picker-hidden.lua" ~/.config/nvim/lua/plugins/
 
+# OnlyOffice (AUR) et Spotify, réglés plus bas
+omarchy-pkg-aur-add onlyoffice-bin
+omarchy-pkg-add spotify
+
 # OnlyOffice : barre de titre système. Avec la sienne (titlebar=custom), il se
 # croit en fenêtre restaurée sous Hyprland (XWayland, maximize ignoré) et garde
 # son cadre (marge, ombre, boutons) au lieu de remplir sa tuile. Il réécrit ce
@@ -30,6 +34,16 @@ elif grep -q '^\[General\]' "$oo_conf"; then
   sed -i '/^\[General\]/a titlebar=system' "$oo_conf"
 else
   printf '[General]\ntitlebar=system\n' | cat - "$oo_conf" > "$oo_conf.new" && mv "$oo_conf.new" "$oo_conf"
+fi
+
+# OnlyOffice à l'échelle de l'écran actif : le lanceur de l'utilisateur, tiré de
+# celui du paquet, passe par onlyoffice-scaled.
+oo_desktop=onlyoffice-desktopeditors.desktop
+if [ -f "/usr/share/applications/$oo_desktop" ]; then
+  mkdir -p ~/.local/bin ~/.local/share/applications
+  cp "$SCRIPT_DIR/bin/onlyoffice-scaled" ~/.local/bin/
+  sed "s|^Exec=/usr/bin/onlyoffice-desktopeditors|Exec=$HOME/.local/bin/onlyoffice-scaled|" \
+    "/usr/share/applications/$oo_desktop" > ~/.local/share/applications/"$oo_desktop"
 fi
 
 # Spotify en Wayland natif (lu par /usr/bin/spotify). En XWayland, avec

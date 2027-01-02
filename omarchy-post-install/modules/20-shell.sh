@@ -15,6 +15,10 @@ cp "$SCRIPT_DIR/configs/bashrc" ~/.bashrc
 
 # ssh-agent : la config zsh (envs) pointe SSH_AUTH_SOCK sur $XDG_RUNTIME_DIR/ssh-agent.socket (sauf agent transmis en SSH),
 # il faut donc activer l'unite socket d'OpenSSH (sinon aucun agent, et ForwardAgent est inutile)
+# Clés de ~/.ssh/config chargées au démarrage de l'agent
+mkdir -p ~/.config/systemd/user/ssh-agent.service.d
+cp "$SCRIPT_DIR/configs/ssh-agent-charger-cles.conf" ~/.config/systemd/user/ssh-agent.service.d/charger-cles.conf
+systemctl --user daemon-reload
 systemctl --user enable --now ssh-agent.socket
 
 mkdir -p ~/.local/bin

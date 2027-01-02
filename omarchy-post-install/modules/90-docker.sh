@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Docker rootless à côté du Docker root d'Omarchy.
+# Désactivé par défaut
 #
 #   docker …       → démon rootless de l'utilisateur (contexte « rootless »)
 #   sudo docker …  → démon root (dev-box, VM Windows, TUI Omarchy)
@@ -10,12 +11,6 @@
 # vérifie d'abord si elle est déjà faite.
 
 set -euo pipefail
-
-# Lancé avec tous les modules (./setup.sh --all, ou menu sans rien décocher) : seulement si on le
-# demande. Lancé explicitement (./setup.sh docker ou seul) : directement.
-if [[ ${DOTARCHY_SETUP_ALL:-} == 1 ]] && ! gum confirm --default=false "Installer Docker rootless (docker sans sudo) ?"; then
-  exit 0
-fi
 
 ok()   { printf '\033[32m✓\033[0m %s\n' "$*"; }
 info() { printf '\033[34m→\033[0m %s\n' "$*"; }
