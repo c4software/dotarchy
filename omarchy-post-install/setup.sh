@@ -9,7 +9,7 @@
 #
 # Un module peut aussi se lancer seul : ./modules/50-apps.sh, ou
 # ./modules/50-apps.sh check. Contrat des modules (setup, check) : lib.sh.
-# Dans le menu, un module déjà en place est signalé et décoché.
+# Dans le menu, un module déjà en place est décoché.
 # « # Désactivé par défaut » en 3e ligne d'un module : décoché dans le menu,
 # ignoré par --all ; à cocher ou à nommer pour le lancer.
 # Comme avant le découpage, une commande en échec n'arrête pas la suite.
@@ -87,13 +87,12 @@ elif [ "$1" = --all ]; then
 elif [ $# -eq 0 ]; then
   command -v gum >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm gum || exit 1
   run_checks "${modules[@]}"
-  menu_label() { if is_done "$1"; then echo "$(label_of "$1") (en place)"; else label_of "$1"; fi; }
   # --selected sépare sur les virgules : celles des descriptions sont échappées
   checked=()
   for m in "${modules[@]}"; do
-    if enabled "$m" && ! is_done "$m"; then checked+=("--selected=$(menu_label "$m" | sed 's/,/\\,/g')"); fi
+    if enabled "$m" && ! is_done "$m"; then checked+=("--selected=$(label_of "$m" | sed 's/,/\\,/g')"); fi
   done
-  choice="$(for m in "${modules[@]}"; do menu_label "$m"; done |
+  choice="$(for m in "${modules[@]}"; do label_of "$m"; done |
     gum choose --no-limit "${checked[@]}" --height=20 \
     --header='Modules à installer (Tab ou x : cocher, Ctrl+A : tout, Entrée : valider)')" || { echo "Annulé."; exit 1; }
   for m in "${modules[@]}"; do
