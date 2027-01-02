@@ -50,8 +50,11 @@ setup() {
   cp "$SCRIPT_DIR"/bin/* ~/.local/bin/
 
   # Herdr : Activate zsh in herdr configuration
-  [ -f ~/.config/herdr/config.toml ] && ! grep -q '^default_shell' ~/.config/herdr/config.toml \
-    && sed -i '/^\[terminal\]/a default_shell = "zsh"' ~/.config/herdr/config.toml
+  if grep -q '^default_shell' ~/.config/herdr/config.toml 2>/dev/null; then
+    sed -i 's/^default_shell *=.*/default_shell = "zsh"/' ~/.config/herdr/config.toml
+  elif [ -f ~/.config/herdr/config.toml ]; then
+    sed -i '/^\[terminal\]/a default_shell = "zsh"' ~/.config/herdr/config.toml
+  fi
 
   # Tmux : la config de dotarchy remplace celle d'Omarchy (zsh, Ctrl+T, boutons
   # + et agents de la barre, barre latérale et palette des agents Herdr)

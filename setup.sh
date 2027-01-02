@@ -5,6 +5,7 @@
 #   ./setup.sh --all              tous les modules actifs par défaut, sans menu
 #   ./setup.sh shell keyboard     seulement ceux-là
 #   ./setup.sh --list             liste les modules
+#   ./setup.sh --check            ce qui est en place et ce qui manque, sans rien modifier
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 

@@ -11,8 +11,8 @@ setup() {
   wget https://raw.githubusercontent.com/c4software/bepo_developpeur/master/linux/bepoDev -O ~/.config/xkb/symbols/bepoDev || true
   wget https://raw.githubusercontent.com/c4software/bepo_developpeur/master/linux/evdev.lst -O ~/.config/xkb/rules/evdev.lst || true
   wget https://raw.githubusercontent.com/c4software/bepo_developpeur/master/linux/evdev.xml -O ~/.config/xkb/rules/evdev.xml || true
-  [ -L ~/.config/xkb/rules/base.lst ] || ln -s ~/.config/xkb/rules/evdev.lst ~/.config/xkb/rules/base.lst || true
-  [ -L ~/.config/xkb/rules/base.xml ] || ln -s ~/.config/xkb/rules/evdev.xml ~/.config/xkb/rules/base.xml || true
+  ln -sfn ~/.config/xkb/rules/evdev.lst ~/.config/xkb/rules/base.lst || true
+  ln -sfn ~/.config/xkb/rules/evdev.xml ~/.config/xkb/rules/base.xml || true
 
   # Bépo standard hors session (TTY et login SDDM) ; bepoDev reste pour la session.
   # --no-convert : sinon chaque commande localectl écrase le réglage de l'autre.

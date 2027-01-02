@@ -1,4 +1,3 @@
-
 function setup(){
     mkdir -p ~/.config/git
     touch ~/.config/git/config
@@ -11,12 +10,4 @@ function setup(){
     git config --global pull.rebase true
     git config --global init.defaultBranch main
     git config --global alias.s switch
-}
-
-function check(){
-    if [ ! -f ~/.config/git/config ]; then
-        show_error "Git configuration file not found."
-    else
-        show_success "Git configuration"
-    fi
 }

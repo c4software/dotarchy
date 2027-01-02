@@ -24,12 +24,7 @@ check() {
   no_pkg scrcpy android-tools
   for f in adb fastboot; do is_link ~/Android/Sdk/platform-tools/$f ~/.local/bin/$f; done
   [ -x ~/Android/Sdk/platform-tools/adb ] || note "SDK Android absent : adb et fastboot viendront avec Android Studio"
-  # Choisis dans la config globale de mise, et installés
-  tools="$(mise ls --global --installed 2>/dev/null)"
-  for t in android-cli java gradle github:Genymobile/scrcpy; do
-    grep -q "^$t " <<<"$tools" || todo "outil mise manquant : $t"
-  done
-  grep -q '^java  *temurin-21' <<<"$tools" || todo "java de mise : pas temurin-21"
+  has_mise android-cli java@temurin-21 gradle github:Genymobile/scrcpy
   has_line '^ADB *=.*platform-tools/adb' ~/.config/mise/config.toml "variable ADB"
 }
 

@@ -7,6 +7,7 @@
 ./macos/setup.sh --all              # tous les modules actifs par défaut, sans menu
 ./macos/setup.sh shell keyboard     # seulement ceux-là
 ./macos/setup.sh --list             # liste les modules
+./macos/setup.sh --check            # ce qui est en place et ce qui manque, sans rien modifier
 ```
 
 Sur un Mac neuf, le script installe Homebrew et `gum` avant d'afficher le menu. Le `setup.sh` à la racine lance celui-ci. `git clone` propose d'installer les Command Line Tools d'Apple s'ils manquent.
