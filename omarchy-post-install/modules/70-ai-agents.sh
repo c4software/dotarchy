@@ -2,7 +2,20 @@
 # Agents IA : extensions et MCP llm-proxy pour pi, omp, Codex et opencode, clé de compte.
 source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
+url_file=~/.config/llm-proxy.url
+
 setup() {
+  # Adresse du proxy, gardée hors du dépôt : demandée une fois. Sans réponse,
+  # http://llmproxy, comme les extensions.
+  if [ ! -s "$url_file" ]; then
+    url="$(gum input --header="Adresse du proxy llm-proxy (vide : aucune)" --placeholder="https://…" --value="${LLM_PROXY_URL:-}")"
+    url="${url%/}"
+    [ -z "$url" ] || echo "$url" > "$url_file"
+  fi
+  url="$(cat "$url_file" 2>/dev/null)"
+  export LLM_PROXY_URL="${url:-http://llmproxy}"
+  with_url() { sed "s|https://llmproxy\.example|$LLM_PROXY_URL|g" "$COMMON/config/$1"; }
+
   # Les extensions llm-proxy.ts (pi / omp, opencode) vivent dans le dépôt du
   # proxy, à côté de la page qui les affiche (Configuration → Clients) : prises
   # sur sa branche master. Téléchargement impossible : le fichier en place est
@@ -26,7 +39,7 @@ setup() {
     mcp=mcp.json; [ $agent = omp ] && mcp=mcp.omp.json
     mkdir -p "$dir/extensions"
     llm_proxy_ext pi-llm-proxy.ts "$dir/extensions/llm-proxy.ts"
-    [ -f "$dir/mcp.json" ] || cp "$SCRIPT_DIR/../common-no-omarchy/config/pi/$mcp" "$dir/mcp.json"
+    [ -f "$dir/mcp.json" ] || with_url "pi/$mcp" > "$dir/mcp.json"
   done
 
   # Réglages omp (modèle par défaut, sous-agents) : config.omp.yml posé s'il
@@ -54,14 +67,14 @@ setup() {
   mkdir -p ~/.codex
   touch ~/.codex/config.toml
   grep -q '^\[model_providers\.llm-proxy\]' ~/.codex/config.toml \
-    || cat "$SCRIPT_DIR/../common-no-omarchy/config/codex/provider-llmproxy.toml" >> ~/.codex/config.toml
+    || with_url codex/provider-llmproxy.toml >> ~/.codex/config.toml
   if ! grep -q '^model_provider *=' ~/.codex/config.toml; then
     printf '%s\n' 'model = "silentchuck/qwen3.8-flash-next"' 'model_provider = "llm-proxy"' \
       'model_reasoning_effort = "none"' '' | cat - ~/.codex/config.toml > ~/.codex/config.toml.new
     mv ~/.codex/config.toml.new ~/.codex/config.toml
   fi
   grep -q '^\[mcp_servers\.llmproxy\]' ~/.codex/config.toml \
-    || cat "$SCRIPT_DIR/../common-no-omarchy/config/codex/mcp-llmproxy.toml" >> ~/.codex/config.toml
+    || with_url codex/mcp-llmproxy.toml >> ~/.codex/config.toml
   grep -q '^\[features\]' ~/.codex/config.toml \
     || printf '\n[features]\napps = false\n' >> ~/.codex/config.toml
 
@@ -87,7 +100,8 @@ check() {
   has_line '^model_provider *=' ~/.codex/config.toml "model_provider"
   has_line '^\[mcp_servers\.llmproxy\]' ~/.codex/config.toml "serveur MCP llmproxy"
   has_line '^\[features\]' ~/.codex/config.toml "[features]"
-  # Facultative : pas comptée comme à faire
+  # Facultatives : pas comptées comme à faire
+  [ -s "$url_file" ] || note "pas d'adresse llm-proxy (~/.config/llm-proxy.url)"
   [ -s ~/.config/llm-proxy.key ] || note "pas de clé de compte llm-proxy (commande llm-proxy-key)"
   has_file ~/.config/opencode/plugins/llm-proxy.ts
 }

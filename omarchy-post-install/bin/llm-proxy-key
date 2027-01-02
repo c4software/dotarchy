@@ -11,7 +11,9 @@
 #   llm-proxy-key --remove   retire la clé (retour à « unused »)
 set -euo pipefail
 
-ENDPOINT="${LLM_PROXY_URL:-https://llmproxy.example}"
+ENDPOINT="${LLM_PROXY_URL:-$(cat "$HOME/.config/llm-proxy.url" 2>/dev/null || true)}"
+[[ -n "$ENDPOINT" || "${1:-}" == "--remove" ]] \
+  || { echo "Adresse du proxy inconnue : l'écrire dans ~/.config/llm-proxy.url (https://…)." >&2; exit 1; }
 ENDPOINT="${ENDPOINT%/}"
 KEYFILE="${LLM_PROXY_KEYFILE:-$HOME/.config/llm-proxy.key}"
 
