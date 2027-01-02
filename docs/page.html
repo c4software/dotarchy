@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Dotarchy</title>
+<meta name="description" content="Post-installation d'Omarchy et de macOS par modules : applications, clavier Bépo, shell, tmux, Android et agents IA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%2317151a'/%3E%3Cpath d='M14 14h16v16H14zM34 14h16v16H34zM14 34h16v16H14z' fill='%235cc37a'/%3E%3Cpath d='M36 36h12v12H36z' fill='none' stroke='%23918d99' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light dark;
+ --bg:#ffffff; --ink:#181519; --ink2:#43404a; --muted:#6d6875;
+ --line:#d8d4dc; --line2:#ece9ef; --wash:#f3f1f5; --on:#1e7a34; --off:#8b8693;
+}
+@media (prefers-color-scheme:dark){
+ :root{
+  --bg:#141218; --ink:#efedf1; --ink2:#c9c5d0; --muted:#9c97a6;
+  --line:#35323e; --line2:#26232d; --wash:#1c1a22; --on:#5cc37a; --off:#7d7888;
+ }
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Avenir Next Condensed","Roboto Condensed","Archivo Narrow",
+ "Liberation Sans Narrow","Arial Narrow","Helvetica Neue Condensed","Helvetica Neue",
+ Helvetica,"Noto Sans","DejaVu Sans",system-ui,sans-serif;
+ font-stretch:87.5%;font-size:17px;line-height:1.55;overflow-wrap:break-word}
+main{max-width:1160px;margin:0 auto;padding:24px 16px 72px}
+@media (min-width:640px){main{padding:44px 28px 96px}}
+@media (min-width:900px){body{font-size:18px}}
+h1,h2,h3,h4{margin:0;line-height:1.1;font-weight:700;letter-spacing:-.015em;font-stretch:75%}
+h1{font-size:clamp(34px,6vw,46px)}
+h2{font-size:clamp(23px,4vw,29px);margin-bottom:6px}
+h3{font-size:21px;margin:30px 0 8px}
+h4{font-size:18px;line-height:1.35;letter-spacing:0}
+p{margin:8px 0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.16em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:2px}
+code,kbd,pre{font-family:ui-monospace,"SF Mono","DejaVu Sans Mono",Menlo,monospace;font-size:.88em}
+kbd{font-family:inherit;font-size:1em}
+pre{margin:12px 0;padding:14px 16px;border:1px solid var(--line);background:var(--wash);
+ font-size:15px;line-height:1.6;overflow-x:auto}
+pre code{font-size:1em}
+main>section{margin-top:56px;scroll-margin-top:16px}
+.skip{position:absolute;left:8px;top:-60px;z-index:9;background:var(--ink);color:var(--bg);
+ padding:10px 16px;text-decoration:none}
+.skip:focus{top:8px}
+.muted,.date{color:var(--muted)}
+.small{font-size:15px}
+.synthese{font-size:clamp(24px,3.6vw,34px);font-weight:700;line-height:1.2;max-width:30ch;margin:14px 0 8px}
+ul{list-style:none;margin:0;padding:0}
+.titre-bande{margin:30px 0 8px;font-size:clamp(20px,3vw,24px)}
+.legende{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 12px;font-size:15px}
+.legende i{display:inline-block;width:15px;height:15px;margin-right:8px;vertical-align:-2px}
+.carte{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px 36px;align-items:start}
+.bandes{display:grid;gap:14px}
+.bandes h3{font-size:16px;margin:0 0 4px}
+.bande{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+.bande a{display:block;height:38px}
+.bande a:hover,.bande a:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+[data-etat]{border:2px solid var(--off)}
+[data-etat=actif]{background:var(--on);border-color:var(--on)}
+@media (forced-colors:active){[data-etat=actif]{background:CanvasText;border-color:CanvasText;outline-color:Highlight;forced-color-adjust:none}}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));
+ gap:28px 36px;margin-top:18px}
+.tuiles>*,.panneau{border-top:2px solid var(--ink);padding-top:12px;min-width:0;scroll-margin-top:16px}
+.tuiles h3{font-size:19px;line-height:1.25;margin:0 0 4px}
+.tuiles p,.panneau p{margin:4px 0;font-size:16.5px;line-height:1.5;color:var(--ink2)}
+.tuiles .date,.tuiles .muted,.panneau .muted{font-size:15px;color:var(--muted)}
+.tuiles>:target{background:var(--wash);outline:10px solid var(--wash)}
+.tuiles pre{padding:12px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.panneau a{white-space:nowrap}
+.panneau h3{font-size:16.5px;margin:0}
+.chip{display:inline-block;font-size:14px;font-weight:700;line-height:1.55;padding:1px 9px;margin-bottom:8px;
+ border:1px solid var(--line);border-radius:3px;color:var(--ink2);white-space:nowrap}
+details{border-top:1px solid var(--line);margin-top:32px}
+summary{cursor:pointer;padding:16px 0;font-size:19px;font-weight:700}
+.journal li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:0 20px;
+ border-top:1px solid var(--line2);padding:9px 0;font-size:16px;line-height:1.45}
+@media (max-width:800px){.carte{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.tuiles{gap:22px}.journal li{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border-top:1px solid var(--line2);padding:8px 0;text-align:left;vertical-align:baseline;font-size:16px;line-height:1.45}
+th{width:44%;padding-right:16px;font-weight:700}
+th a{text-decoration-color:var(--off)}
+th a:hover{text-decoration-color:currentColor}
+th span{white-space:nowrap}
+td{color:var(--ink2)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#installer">Aller au contenu</a>
+<main>
+<h1>Dotarchy</h1>
+<p class="synthese">$omarchy_nombre modules pour Omarchy, $macos_nombre pour macOS, à choisir dans un menu.</p>
+<p class="muted">Dernier changement : $maj.</p>
+
+<h2 class="titre-bande">$total modules</h2>
+<ul class="legende">
+<li><i data-etat="actif" aria-hidden="true"></i><strong>$actifs</strong> cochés par défaut</li>
+<li><i data-etat="inactif" aria-hidden="true"></i><strong>$inactifs</strong> à cocher soi-même</li>
+</ul>
+<div class="carte">
+<div class="bandes">
+<div><h3>Omarchy</h3><ul class="bande">$omarchy_carres</ul></div>
+<div><h3>macOS</h3><ul class="bande">$macos_carres</ul></div>
+</div>
+<div class="panneau">
+<h3>À cocher soi-même</h3>
+<p>$liste_inactifs.</p>
+</div>
+</div>
+
+<section id="installer">
+<h2>Installer</h2>
+<p class="muted">Les scripts remplacent des fichiers de configuration, sans toujours garder de copie sous
+Omarchy. À lire avant de les lancer sur une machine déjà réglée.</p>
+<pre tabindex="0"><code>git clone https://github.com/c4software/dotarchy.git ~/dotarchy</code></pre>
+<div class="tuiles">
+<div><h3>Omarchy</h3>
+<pre tabindex="0"><code>~/dotarchy/omarchy-post-install/setup.sh</code></pre></div>
+<div><h3>macOS</h3>
+<pre tabindex="0"><code>~/dotarchy/macos/setup.sh</code></pre>
+<p>Installe Homebrew s'il manque. Quelques autorisations restent
+<a href="$github/blob/main/macos/README.md#à-faire-à-la-main">à donner à la main</a>.</p></div>
+<div><h3>Options, sans le menu</h3>
+<table>
+<tr><th scope="row"><code>shell keyboard</code></th><td>Seulement ces modules</td></tr>
+<tr><th scope="row"><code><span>--all</span></code></th><td>Tous ceux cochés par défaut</td></tr>
+<tr><th scope="row"><code><span>--list</span></code></th><td>La liste, sans rien installer</td></tr>
+</table></div>
+</div>
+</section>
+
+<section id="omarchy">
+<h2>Modules Omarchy</h2>
+<ul class="tuiles">$omarchy_modules</ul>
+</section>
+
+<section id="macos">
+<h2>Modules macOS</h2>
+<p class="muted">Un <code>~/.zshrc</code> ou une config Ghostty, tmux, Hammerspoon ou AeroSpace déjà en place
+est gardé une fois en <code>.bak</code>.</p>
+<ul class="tuiles">$macos_modules</ul>
+</section>
+
+<section id="raccourcis">
+<h2>Raccourcis clavier</h2>
+<div class="tuiles">$raccourcis</div>
+</section>
+
+<section id="commandes">
+<h2>Commandes du shell</h2>
+<div class="tuiles">$commandes</div>
+</section>
+
+<section id="changements">
+<h2>Derniers changements</h2>
+<ul class="tuiles">$changements</ul>
+<details><summary>Les $journal_nombre changements précédents</summary>
+<ul class="journal">$journal</ul>
+<p><a href="$github/commits/main">Tout l'historique sur GitHub</a></p>
+</details>
+</section>
+
+<footer>
+<p><a href="$github">Dépôt GitHub</a></p>
+</footer>
+</main>
+</body>
+</html>

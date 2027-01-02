@@ -1,0 +1,89 @@
+{
+  "raccourcis": [
+    {
+      "titre": "Omarchy (Hyprland)",
+      "source": "omarchy-post-install/configs/hypr/customisation.lua",
+      "note": "En plus de ceux d'Omarchy.",
+      "lignes": [
+        ["Alt + Tab", "Sélecteur de fenêtres avec aperçus (greffon hyprland-alttab)", "alttab-bindings.lua"],
+        ["Alt + ← / →", "Bureau précédent / suivant", "\"ALT + LEFT\""],
+        ["Super + Alt + ← / →", "Envoyer la fenêtre au bureau précédent / suivant", "\"SUPER + ALT + LEFT\""],
+        ["Alt + ↑ / ↓", "Pleine largeur", "\"ALT + UP\""],
+        ["Alt + Maj + flèches", "Redimensionner la fenêtre", "\"ALT + SHIFT + RIGHT\""],
+        ["Alt + Maj + 4", "Menu de capture", "\"ALT + SHIFT + code:13\""],
+        ["Super + $", "Console Quake, dans tmux", "\"SUPER + dollar\""],
+        ["Super + Maj + $", "Envoyer la fenêtre dans la console Quake", "\"SUPER + SHIFT + dollar\""],
+        ["Super + Maj + F", "Fichiers (Strata)", "\"SUPER + SHIFT + F\""],
+        ["Super + Alt + Maj + F", "Fichiers, dans le dossier du terminal", "\"SUPER + ALT + SHIFT + F\""]
+      ]
+    },
+    {
+      "titre": "macOS",
+      "source": "macos/configs/hammerspoon/init.lua",
+      "note": "Modules shortcuts et apps (Ghostty).",
+      "lignes": [
+        ["Cmd + Ctrl + Entrée", "Ghostty", "\"return\""],
+        ["Cmd + Ctrl + B", "Nouvelle fenêtre Chrome", "\"--new-window\""],
+        ["Cmd + Ctrl + Maj + F", "Finder", "super_shift, 44"],
+        ["Cmd + $", "Console Quake", "super+$=toggle_quick_terminal", "macos/configs/ghostty/macos.conf"]
+      ]
+    },
+    {
+      "titre": "tmux",
+      "source": "common-no-omarchy/config/tmux/tmux.conf",
+      "note": "Préfixe : Ctrl + Espace ou Ctrl + B.",
+      "lignes": [
+        ["Ctrl + T", "Nouvelle fenêtre, dans le même dossier", "bind -n C-t new-window"],
+        ["Alt + 1 à 9", "Aller à la fenêtre N", "bind -n M-1 select-window"],
+        ["Alt + ← / →", "Fenêtre précédente / suivante", "bind -n M-Left select-window"],
+        ["Alt + ↑ / ↓", "Session précédente / suivante", "bind -n M-Up switch-client"],
+        ["Alt + Entrée", "Couper en deux, l'un sous l'autre", "bind -n M-Enter split-window -v"],
+        ["Alt + Maj + Entrée", "Couper en deux, côte à côte", "bind -n M-S-Enter split-window -h"],
+        ["Alt + Échap", "Fermer le panneau", "bind -n M-Escape kill-pane"],
+        ["Ctrl + Alt + flèches", "Changer de panneau (avec Maj : le redimensionner)", "bind -n C-M-Left select-pane"],
+        ["Ctrl + K", "Palette : aller à une fenêtre ou à un agent", "bind -n C-k display-popup", "common-no-omarchy/config/tmux/herdr.conf"],
+        ["Préfixe, puis A", "Barre latérale des agents Herdr", "bind a run-shell", "common-no-omarchy/config/tmux/herdr.conf"],
+        ["Préfixe, puis Maj + A", "Démarrer un nouvel agent", "bind A display-popup", "common-no-omarchy/config/tmux/herdr.conf"]
+      ]
+    }
+  ],
+  "commandes": [
+    {
+      "titre": "Projets et tmux",
+      "lignes": [
+        ["t", "Ouvre ou rejoint la session tmux « Work »", "alias t=", "common-no-omarchy/config/zsh/aliases"],
+        ["p", "Choisit un projet (aussi Ctrl + F)", "alias p=", "common-no-omarchy/config/zsh/aliases"],
+        ["try", "Dossiers datés pour les essais jetables", "~/.local/bin/try", "omarchy-post-install/modules/20-shell.sh"],
+        ["tdl claude", "Neovim, un agent et un terminal dans une fenêtre tmux", "tdl()", "common-no-omarchy/config/zsh/fns/tmux"],
+        ["tn", "Neovim et deux terminaux", "tn()", "common-no-omarchy/config/zsh/fns/tmux"],
+        ["tsl 4 claude", "La même commande dans plusieurs panneaux", "tsl()", "common-no-omarchy/config/zsh/fns/tmux"],
+        ["ga branche", "Crée un worktree Git et y entre", "ga()", "common-no-omarchy/config/zsh/fns/worktrees"],
+        ["gd", "Supprime le worktree courant et sa branche", "gd()", "common-no-omarchy/config/zsh/fns/worktrees"]
+      ]
+    },
+    {
+      "titre": "Réseau",
+      "lignes": [
+        ["ssh", "Sans argument : choisit un hôte dans l'historique (aussi Ctrl + E)", "ssh()", "common-no-omarchy/config/zsh/fns/ssh"],
+        ["fip hôte 3000", "Redirige un port distant vers la machine", "fip()", "common-no-omarchy/config/zsh/fns/ssh-port-forwarding"],
+        ["lip", "Liste les redirections en cours", "lip()", "common-no-omarchy/config/zsh/fns/ssh-port-forwarding"],
+        ["dip 3000", "Arrête une redirection", "dip()", "common-no-omarchy/config/zsh/fns/ssh-port-forwarding"],
+        ["rsw src dest", "Synchronise un dossier à chaque modification", "rsw()", "common-no-omarchy/config/zsh/fns/rsyncing"],
+        ["tailscale funnel 3000", "Publie un service local, avec Headscale aussi", "_ts_funnel()", "common-no-omarchy/config/zsh/fns/tailscale"],
+        ["killp 3000", "Arrête ce qui écoute sur un port", "killp()", "common-no-omarchy/config/zsh/fns/ports"]
+      ]
+    },
+    {
+      "titre": "Outils",
+      "lignes": [
+        ["copy fichier", "Copie un fichier, ou l'entrée standard, dans le presse-papiers", "copy()", "common-no-omarchy/config/zsh/fns/clipboard"],
+        ["compress dossier", "Archive en .tar.gz (decompress pour l'inverse)", "compress()", "common-no-omarchy/config/zsh/fns/compression"],
+        ["img2webp image", "Convertit une image en WebP (aussi img2jpg, img2png)", "img2webp()", "common-no-omarchy/config/zsh/fns/media"],
+        ["printreal fichier", "Imprime à taille réelle", "printreal()", "common-no-omarchy/config/zsh/fns/printing"],
+        ["android-emu", "Choisit et démarre un émulateur Android", "android-emu()", "common-no-omarchy/config/zsh/fns/android"],
+        ["android-desktop-mode on", "Mode bureau d'un téléphone Android dans une fenêtre", "android-desktop-mode", "omarchy-post-install/bin/android-desktop-mode"],
+        ["llm-proxy-key", "Pose la clé de compte llm-proxy", "llm-proxy.key", "omarchy-post-install/bin/llm-proxy-key"]
+      ]
+    }
+  ]
+}

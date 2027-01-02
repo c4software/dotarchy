@@ -1,143 +1,47 @@
 # Dotarchy
 
-This repository contains installation and configuration scripts for Arch Linux and macOS. The goal is to automate the setup of applications, fonts, development tools, and user configurations.
+Post-installation d'[Omarchy](https://omarchy.org/) et de macOS, par modules.
 
-![Screenshot](./docs/static/screenshot.jpg)
+Modules, raccourcis et commandes : **[c4software.github.io/dotarchy](https://c4software.github.io/dotarchy/)**
 
-⚠️ The Niri setup is massively extracted/inspired from the excellent [Omarchy project](https://omarchy.org/) by [@dhh](https://github.com/dhh).
-[Niri Keybindings reference](./archlinux/install/tilling/README.md)
+## Installer
 
-[Documentation](https://c4software.github.io/dotarchy/)
-
-## Prerequisites
-
-- Sudo access on the machine.
-- Internet connection.
-
-## Usage
-
-1. Clone the repository:
+Les scripts remplacent des fichiers de configuration, sans toujours garder de copie sous Omarchy : à lire avant de les lancer sur une machine déjà réglée.
 
 ```bash
-clear
-echo -e "\nCloning dotarchy repository..."
 git clone https://github.com/c4software/dotarchy.git ~/dotarchy
-cd ~/dotarchy
 
-./setup.sh
+~/dotarchy/omarchy-post-install/setup.sh    # Omarchy
+~/dotarchy/macos/setup.sh                   # macOS
 ```
 
-This script detects your distribution (`pacman` → Arch, `$OSTYPE == darwin` → macOS) and launches the appropriate setup process.
-
-On a Mac, run `./macos/setup.sh` instead: see [macos/README.md](./macos/README.md).
-
-### Update configuration files only
-
-To update only the configuration files without installing packages, you can run `update.sh`:
+Les deux scripts acceptent les mêmes options :
 
 ```bash
-./update.sh
+setup.sh                   # menu : choisir les modules
+setup.sh shell keyboard    # seulement ceux-là
+setup.sh --all             # tous ceux cochés par défaut
+setup.sh --list            # la liste, sans rien installer
 ```
 
-⚠️ This will overwrite your existing configuration files. Make sure to back up any important configurations before running this command.
-⚠️ This will not update all [common configuration](./common/) files, only those related to Niri. To **update all configuration files**, please use `update.sh --all`.
+## Dossiers
 
-### AMD AI 9 HX 370
+- `omarchy-post-install/` : modules pour Omarchy.
+- `macos/` : modules pour macOS, avec [ce qui reste à faire à la main](./macos/README.md#à-faire-à-la-main).
+- `common-no-omarchy/` : config partagée par les deux (zsh, tmux, Neovim, agents IA).
+- `docs/` : le site, généré par `python3 docs/build.py`.
 
-#### Suspend cause reboot
+Les autres dossiers (`archlinux/`, `minimal/`, `minimal-app/`) et `setup.sh`, `update.sh`, `dotarchy-doctor.sh` à la racine viennent de l'ancienne installation Arch et Niri. Ils ne sont plus suivis.
 
-In recent kernels, the NPU may trigger a reboot during suspend. Adding `module_blacklist=amdxdna` to the kernel command line disables the module and restores normal suspend behavior.
-Edit the bootloader entries in `/boot/loader/entries/<your-arch-entry>.conf`.
+## Ajouter un module
 
-#### Power saving
+Un fichier `modules/NN-nom.sh` : le numéro donne l'ordre, la 2e ligne (`# …`) la description affichée dans le menu et sur le site. `# Désactivé par défaut` en 3e ligne le décoche et le retire de `--all`.
 
-You can reduce the power consumpution of your CPU by enabling AMD P-State and forcing PCIe ASPM.
+Les raccourcis et commandes du site sont dans `docs/contenu.json`. Chaque ligne cite un texte de son fichier source : s'il disparaît, la génération échoue.
 
-Edit the bootloader entries in `/boot/loader/entries/<your-arch-entry>.conf` and add the following line:
+## AMD AI 9 HX 370
 
-```
-amd_pstate=active pcie_aspm=force
-```
+Paramètres à ajouter à la ligne de commande du noyau :
 
-(this is obiously optional)
-
-### Dotarchy doctor
-
-You can run `./dotarchy-doctor.sh` to check if your current setup is correct and if all necessary components are installed.
-
-### Keybindings reference
-
-[Keybindings reference](./install/tilling/README.md)
-
-## Main Structure
-
-- `setup.sh`: Entry script that loads the common bootstrap and selects the distribution.
-- `macos/`: Scripts and subfolders for macOS.
-- `archlinux/`: Scripts and subfolders for Arch Linux.
-- `common/`: Shared scripts (e.g., webapp installation, config bootstrap).
-- Each distribution contains an `install/` folder with:
-  - `apps/`: CLI applications and tools installation.
-  - `desktop/`: Desktop environment apps and fonts.
-  - `tilling/`, `config/`, etc. depending on the distribution.
-
-## Customization
-
-- Add or edit scripts in `install/apps/` or `install/desktop/` to extend the configuration.
-- User configuration files are copied from `../config/` by the bootstrap — modify these sources to change deployed configs.
-- Provided binaries/scripts are copied to `~/.local/bin` via `common/install/bootstrap.sh`.
-
-## Installed Software
-
-### Terminal Applications
-
-- **btop**: A resource monitor that shows usage and stats for processors, memory, disks, network, and processes.
-- **htop**: An interactive process viewer for Unix systems.
-- **fastfetch**: A tool for fetching system information and displaying it in a pretty way.
-- **fd**: A simple, fast, and user-friendly alternative to `find`.
-- **fzf**: A command-line fuzzy finder.
-- **ripgrep**: A line-oriented search tool that recursively searches the current directory for a regex pattern.
-- **zoxide**: A smarter `cd` command that learns your habits.
-- **eza**: A modern replacement for `ls` written in Rust.
-- **bat**: A `cat` clone with syntax highlighting and Git integration.
-- **jq**: A lightweight and flexible command-line JSON processor.
-- **xmlstarlet**: A command-line XML toolkit.
-- **zip/unzip**: Utilities for compressing and decompressing files.
-- **curl/wget**: Tools for transferring data from or to a server.
-- **unrar**: A utility for extracting files from RAR archives.
-- **lazygit**: A simple terminal UI for git commands.
-- **lazydocker**: A simple terminal UI for docker and docker-compose.
-- **gum**: A tool for glamorous shell scripts.
-- **ncdu**: A disk usage analyzer with an ncurses interface.
-- **Starship**: A minimal, blazing-fast, and extremely customizable prompt for any shell. [https://starship.rs/](https://starship.rs/)
-
-### Desktop Applications
-
-- **Neovim**: A hyper-extensible, Vim-based text editor. It is configured with **LazyVim**.
-- **Visual Studio Code**: A source-code editor developed by Microsoft.
-- **Docker**: A platform for developing, shipping, and running applications in containers.
-- **Google Chrome**: A cross-platform web browser.
-- **k9s**: A terminal-based UI to manage Kubernetes clusters.
-- **ProtonVPN**: A VPN service.
-- **Signal**: A cross-platform centralized encrypted messaging service.
-- **Ghostty**: A terminal-based UI.
-- **Snapper**: A tool for managing Btrfs snapshots.
-- **CUPS**: A printing system for Unix-like operating systems.
-
-### Development Tools
-
-- **Mise**: A tool for managing multiple runtime versions.
-- **luarocks**: A package manager for Lua modules.
-- **tree-sitter-cli**: A command-line tool for parsing source code.
-
-### Fonts
-
-- **Font Awesome**
-- **Cascadia Code**
-- **iA Writer**
-- **Google Noto Fonts (Sans, Emoji, CJK, and Extra)**
-- **JetBrains Mono**
-
-## Contributing
-
-- Add your script to the relevant distribution folder.
-- Open a pull request with a clear description of what your script installs and why.
+- `module_blacklist=amdxdna` : le NPU peut redémarrer la machine pendant la mise en veille.
+- `amd_pstate=active pcie_aspm=force` : réduit la consommation (facultatif).

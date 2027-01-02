@@ -6,43 +6,38 @@ on:
       - main
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
+  # Pull request : vérifie que le site se génère, sans droit d'écriture
+  build:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 docs/build.py
+
   deploy:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}
+      group: ${{ github.workflow }}
     steps:
-      - uses: actions/checkout@v3
+      # Historique complet : docs/build.py y lit les dates et les derniers changements
+      - uses: actions/checkout@v4
         with:
-          submodules: true
           fetch-depth: 0
 
-      # Version fixée : avec "latest", chaque API retirée de Hugo casse le thème book.
-      # Pour en changer, vérifier d'abord le build avec la nouvelle version.
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
-        with:
-          hugo-version: "0.173.1"
-          extended: true
-
-      # Hugo >= 0.170 n'embarque plus LibSass : css.Sass (thème book) exige Dart Sass dans le PATH
-      - name: Setup Dart Sass
-        env:
-          DART_SASS_VERSION: "1.108.2"
-        run: |
-          curl -fsSL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" | tar -xz -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
-
       - name: Build
-        run: |
-          cd docs
-          hugo
+        run: python3 docs/build.py
 
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
-        if: ${{ github.ref == 'refs/heads/main' }}
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./docs/public
