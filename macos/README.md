@@ -9,7 +9,7 @@
 ./macos/setup.sh --list             # liste les modules
 ```
 
-Sur un Mac neuf, lancer ce script directement : le `setup.sh` à la racine demande `gum`, alors que celui-ci installe Homebrew et `gum` avant d'afficher le menu. `git clone` propose d'installer les Command Line Tools d'Apple s'ils manquent.
+Sur un Mac neuf, le script installe Homebrew et `gum` avant d'afficher le menu. Le `setup.sh` à la racine lance celui-ci. `git clone` propose d'installer les Command Line Tools d'Apple s'ils manquent.
 
 Les modules se relancent sans risque. Un `~/.zshrc`, ou une config Ghostty, tmux, Hammerspoon ou AeroSpace différente déjà en place, est gardé une fois en `.bak`.
 

@@ -1,24 +1,18 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Point d'entrée : lance le setup du système détecté, Omarchy ou macOS.
+#
+#   ./setup.sh                    menu : choisir les modules
+#   ./setup.sh --all              tous les modules actifs par défaut, sans menu
+#   ./setup.sh shell keyboard     seulement ceux-là
+#   ./setup.sh --list             liste les modules
 
-# Exit immediately if a command exits with a non-zero status
-set -eE
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-
-# Add .local/bin to PATH
-export PATH="$HOME/.local/bin:$PATH"
-
-# Prompt with gum to choose the folder to setup.
-FOLDER=$(gum choose "omarchy-post-install" "common-no-omarchy" "archlinux" "macos" "minimal" "minimal-app" --header "Choose the setup you want to run :")
-
-if [ -z "$FOLDER" ]; then
-  echo "No folder selected. Exiting."
-  exit 1
+if [ "$(uname -s)" = Darwin ]; then
+  exec "$ROOT/macos/setup.sh" "$@"
+elif command -v omarchy >/dev/null 2>&1 || [ -d /usr/share/omarchy ] || [ -d "$HOME/.local/share/omarchy" ]; then
+  exec "$ROOT/omarchy-post-install/setup.sh" "$@"
 fi
 
-# Start the setup process based on the chosen folder.
-(
-  source "./$FOLDER/setup.sh"
-)
-
-echo "Setup completed successfully."
-echo "Please restart your computer to apply all changes."
+echo "Ni Omarchy ni macOS : aucun setup pour ce système." >&2
+exit 1

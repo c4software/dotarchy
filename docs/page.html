@@ -117,12 +117,11 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;font-si
 <h2>Installer</h2>
 <p class="muted">Les scripts remplacent des fichiers de configuration, sans toujours garder de copie sous
 Omarchy. À lire avant de les lancer sur une machine déjà réglée.</p>
-<pre tabindex="0"><code>git clone https://github.com/c4software/dotarchy.git ~/dotarchy</code></pre>
+<pre tabindex="0"><code>git clone https://github.com/c4software/dotarchy.git ~/dotarchy
+~/dotarchy/setup.sh</code></pre>
+<p>Le script reconnaît Omarchy ou macOS et ouvre le menu de ses modules.</p>
 <div class="tuiles">
-<div><h3>Omarchy</h3>
-<pre tabindex="0"><code>~/dotarchy/omarchy-post-install/setup.sh</code></pre></div>
 <div><h3>macOS</h3>
-<pre tabindex="0"><code>~/dotarchy/macos/setup.sh</code></pre>
 <p>Installe Homebrew s'il manque. Quelques autorisations restent
 <a href="$github/blob/main/macos/README.md#à-faire-à-la-main">à donner à la main</a>.</p></div>
 <div><h3>Options, sans le menu</h3>

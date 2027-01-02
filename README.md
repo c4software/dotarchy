@@ -11,11 +11,10 @@ Les scripts remplacent des fichiers de configuration, sans toujours garder de co
 ```bash
 git clone https://github.com/c4software/dotarchy.git ~/dotarchy
 
-~/dotarchy/omarchy-post-install/setup.sh    # Omarchy
-~/dotarchy/macos/setup.sh                   # macOS
+~/dotarchy/setup.sh
 ```
 
-Les deux scripts acceptent les mêmes options :
+Le script reconnaît Omarchy ou macOS et ouvre le menu de ses modules. Options :
 
 ```bash
 setup.sh                   # menu : choisir les modules
@@ -31,7 +30,7 @@ setup.sh --list            # la liste, sans rien installer
 - `common-no-omarchy/` : config partagée par les deux (zsh, tmux, Neovim, agents IA).
 - `docs/` : le site, généré par `python3 docs/build.py`.
 
-Les autres dossiers (`archlinux/`, `minimal/`, `minimal-app/`) et `setup.sh`, `update.sh`, `dotarchy-doctor.sh` à la racine viennent de l'ancienne installation Arch et Niri. Ils ne sont plus suivis.
+Les autres dossiers (`archlinux/`, `minimal/`, `minimal-app/`) et `update.sh`, `dotarchy-doctor.sh` à la racine viennent de l'ancienne installation Arch et Niri. Ils ne sont plus suivis.
 
 ## Ajouter un module
 
