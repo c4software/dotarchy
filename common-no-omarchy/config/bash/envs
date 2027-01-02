@@ -1,0 +1,15 @@
+# Editor used by CLI
+export EDITOR="nvim"
+export SUDO_EDITOR="$EDITOR"
+export BAT_THEME=ansi
+
+shopt -s histappend
+export HISTSIZE=10000
+export HISTFILESIZE=20000
+
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  export SSH_AUTH_SOCK="$HOME/.ssh/ssh-agent.socket"
+else
+  # Garder un agent déjà présent (ForwardAgent via OpenSSH ou Tailscale SSH)
+  [ -S "$SSH_AUTH_SOCK" ] || export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+fi

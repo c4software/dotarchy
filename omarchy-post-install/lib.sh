@@ -1,6 +1,5 @@
 # Commun aux modules : chemins, aides de check propres à Omarchy. Le contrat
 # setup / check et les autres aides : common-no-omarchy/contrat.sh.
-# Compatible bash 3.2 : macos/modules/70-ai-agents.sh lance le module d'ici.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export SCRIPT_DIR

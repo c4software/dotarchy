@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "llmproxy": {
-      "url": "https://llmproxy.example/mcp",
-      "headers": { "Authorization": "Bearer ${LLM_PROXY_API_KEY}" },
-      "timeout": 600000
-    }
-  }
-}

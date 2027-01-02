@@ -81,8 +81,7 @@
         ["img2webp image", "Convertit une image en WebP (aussi img2jpg, img2png)", "img2webp()", "common-no-omarchy/config/zsh/fns/media"],
         ["printreal fichier", "Imprime à taille réelle", "printreal()", "common-no-omarchy/config/zsh/fns/printing"],
         ["android-emu", "Choisit et démarre un émulateur Android", "android-emu()", "common-no-omarchy/config/zsh/fns/android"],
-        ["android-desktop-mode on", "Mode bureau d'un téléphone Android dans une fenêtre", "android-desktop-mode", "omarchy-post-install/bin/android-desktop-mode"],
-        ["llm-proxy-key", "Pose la clé de compte llm-proxy", "llm-proxy.key", "omarchy-post-install/bin/llm-proxy-key"]
+        ["android-desktop-mode on", "Mode bureau d'un téléphone Android dans une fenêtre", "android-desktop-mode", "omarchy-post-install/bin/android-desktop-mode"]
       ]
     }
   ]

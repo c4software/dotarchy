@@ -28,7 +28,7 @@ setup.sh --check [shell]   # ce qui est en place et ce qui manque
 
 - `omarchy-post-install/` : modules pour Omarchy.
 - `macos/` : modules pour macOS, avec [ce qui reste à faire à la main](./macos/README.md#à-faire-à-la-main).
-- `common-no-omarchy/` : partagé par les deux : config (zsh, tmux, Neovim, agents IA), menu et contrat des modules.
+- `common-no-omarchy/` : partagé par les deux : config (zsh, tmux, Neovim), menu et contrat des modules. [dev-box](https://github.com/c4software/dev-box) copie aussi `config/`, `default/` et `install/` : ses configs bash, btop, lazygit et une partie de celle de Neovim ne servent qu'à lui.
 - `minisforum-ms-s1-max/` : correctif pour la carte réseau de cette machine.
 - `docs/` : le site, généré et publié par la CI à chaque push sur `main` (aperçu local : `python3 docs/build.py`).
 

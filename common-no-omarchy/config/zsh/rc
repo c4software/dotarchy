@@ -6,3 +6,5 @@ source ~/.config/zsh/init
 source ~/.config/zsh/envs
 source ~/.config/zsh/inputrc
 source ~/.config/zsh/widgets
+# Réglages propres à la machine, non versionnés
+[ ! -r ~/.config/zsh/local ] || source ~/.config/zsh/local

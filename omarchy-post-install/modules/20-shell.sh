@@ -38,13 +38,8 @@ setup() {
 
   mkdir -p ~/.local/bin
 
-  # Install try.sh command
-  curl -sL https://raw.githubusercontent.com/c4software/try.sh/main/try.sh -o ~/.local/bin/try
-  chmod +x ~/.local/bin/try
-
-  # Installation proj command
-  curl -sL https://raw.githubusercontent.com/c4software/prj.sh/main/prj.sh -o ~/.local/bin/proj
-  chmod +x ~/.local/bin/proj
+  # Commandes try et proj
+  ( source "$COMMON/install/bootstrap.sh" && setup )
 
   # Cp the bin/* contents to ~/.local/bin/
   cp "$SCRIPT_DIR"/bin/* ~/.local/bin/
