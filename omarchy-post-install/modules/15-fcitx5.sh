@@ -7,25 +7,20 @@
 # mortes viennent de xkb ; seul Super+I (changement de méthode) ne sert plus.
 #
 # - service utilisateur masqué : une mise à jour d'Omarchy ne le relance pas ;
-# - variables IM vidées : environment.d de l'utilisateur prime sur
+# - variables IM retirées : un lien du même nom vers /dev/null masque
 #   /usr/lib/environment.d/10-omarchy-fcitx.conf (effectif à la prochaine session).
+#   Les vider (« INPUT_METHOD= ») ne marche pas : systemd ignore ces lignes.
 #
 # Réactiver :
 #   systemctl --user unmask --now omarchy-fcitx5.service
-#   rm ~/.config/environment.d/90-no-fcitx.conf
+#   rm ~/.config/environment.d/10-omarchy-fcitx.conf
 
 set -euo pipefail
 
 systemctl --user mask --now omarchy-fcitx5.service
 
 mkdir -p ~/.config/environment.d
-cat >~/.config/environment.d/90-no-fcitx.conf <<'EOF'
-# fcitx5 désactivé (service masqué) : lag et répétitions de touches sous charge.
-# Écrase /usr/lib/environment.d/10-omarchy-fcitx.conf.
-INPUT_METHOD=
-QT_IM_MODULE=
-XMODIFIERS=
-SDL_IM_MODULE=
-EOF
+ln -sfn /dev/null ~/.config/environment.d/10-omarchy-fcitx.conf
+rm -f ~/.config/environment.d/90-no-fcitx.conf # ancienne version de ce module, sans effet
 
 systemctl --user unset-environment INPUT_METHOD QT_IM_MODULE XMODIFIERS SDL_IM_MODULE
