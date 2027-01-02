@@ -15,11 +15,25 @@ cp "$SCRIPT_DIR/configs/bashrc" ~/.bashrc
 
 # ssh-agent : la config zsh (envs) pointe SSH_AUTH_SOCK sur $XDG_RUNTIME_DIR/ssh-agent.socket (sauf agent transmis en SSH),
 # il faut donc activer l'unite socket d'OpenSSH (sinon aucun agent, et ForwardAgent est inutile)
-# Clés de ~/.ssh/config chargées au démarrage de l'agent
-mkdir -p ~/.config/systemd/user/ssh-agent.service.d
-cp "$SCRIPT_DIR/configs/ssh-agent-charger-cles.conf" ~/.config/systemd/user/ssh-agent.service.d/charger-cles.conf
-systemctl --user daemon-reload
 systemctl --user enable --now ssh-agent.socket
+
+# Clés chargées au démarrage de l'agent : choisies ici, parmi les clés privées
+# de ~/.ssh. Déjà choisies : gardées (supprimer le fichier pour rechoisir).
+agent_conf=~/.config/systemd/user/ssh-agent.service.d/charger-cles.conf
+keys="$(grep -l -- '-----BEGIN .*PRIVATE KEY-----' ~/.ssh/* 2>/dev/null | sed 's|.*/||')"
+if [ ! -f "$agent_conf" ] && [ -n "$keys" ]; then
+  chosen="$(gum choose --no-limit --ordered --height=15 \
+    --header="Clés SSH à charger au démarrage, dans l'ordre (Tab ou x : cocher, Entrée : valider)" <<<"$keys")"
+  if [ -n "$chosen" ]; then
+    mkdir -p "${agent_conf%/*}"
+    {
+      printf '[Service]\nEnvironment=SSH_AUTH_SOCK=%%t/ssh-agent.socket\nExecStartPost=-/usr/bin/ssh-add -q'
+      while read -r key; do printf ' "%%h/.ssh/%s"' "$key"; done <<<"$chosen"
+      echo
+    } > "$agent_conf"
+    systemctl --user daemon-reload
+  fi
+fi
 
 mkdir -p ~/.local/bin
 
