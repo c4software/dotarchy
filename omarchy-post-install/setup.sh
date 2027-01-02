@@ -19,7 +19,7 @@ export SCRIPT_DIR
 
 name_of() { local n=${1##*/}; n=${n%.sh}; echo "${n#[0-9]*-}"; }
 
-label_of() { printf '%-12s %s\n' "$(name_of "$1")" "$(sed -n '2s/^# //p' "$1")"; }
+label_of() { printf '%-15s %s\n' "$(name_of "$1")" "$(sed -n '2s/^# //p' "$1")"; }
 
 enabled() { [ "$(sed -n 3p "$1")" != "# Désactivé par défaut" ]; }
 
@@ -69,12 +69,12 @@ if [ "$1" = --check ]; then
   for m in "${selected[@]}"; do
     name="$(name_of "$m")"
     if is_done "$m"; then
-      printf '\033[32m✓\033[0m %-12s en place\n' "$name"
+      printf '\033[32m✓\033[0m %-15s en place\n' "$name"
     elif [ "$named" -eq 0 ] && ! enabled "$m"; then
-      printf -- '- %-12s pas installé (désactivé par défaut)\n' "$name"
+      printf -- '- %-15s pas installé (facultatif)\n' "$name"
       continue
     else
-      printf '\033[33m✗\033[0m %-12s à faire\n' "$name"
+      printf '\033[33m✗\033[0m %-15s à faire\n' "$name"
       missing=1
     fi
     sed 's/^/    /' "$checks/$name"

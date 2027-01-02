@@ -40,8 +40,8 @@ setup() {
 
   # Socket root ouvert à tous (ex. chmod 666) : root sans mot de passe pour tout
   # le monde, et le setuptool refuse de tourner. On le remet d'aplomb.
-  if [[ -S /var/run/docker.sock && -w /var/run/docker.sock ]]; then
-    warn "/var/run/docker.sock est accessible en écriture ($(stat -c %a /var/run/docker.sock)) : équivalent root"
+  if [[ -S /var/run/docker.sock ]] && (( 0$(stat -c %a /var/run/docker.sock) & 2 )); then
+    warn "/var/run/docker.sock est accessible en écriture à tous ($(stat -c %a /var/run/docker.sock)) : équivalent root"
     if confirm "Recréer docker.socket (remet le socket en 660) ?"; then
       sudo systemctl restart docker.socket
       ok "socket root : $(stat -c '%a %U:%G' /var/run/docker.sock)"
