@@ -1,4 +1,0 @@
-include "bindings/clipboard.kdl"
-include "bindings/media.kdl"
-include "bindings/tilling.kdl"
-include "bindings/utilities.kdl"

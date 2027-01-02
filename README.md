@@ -21,6 +21,7 @@ setup.sh                   # menu : choisir les modules
 setup.sh shell keyboard    # seulement ceux-là
 setup.sh --all             # tous ceux cochés par défaut
 setup.sh --list            # la liste, sans rien installer
+setup.sh --check [shell]   # ce qui est en place et ce qui manque (Omarchy seulement)
 ```
 
 ## Dossiers
@@ -28,13 +29,14 @@ setup.sh --list            # la liste, sans rien installer
 - `omarchy-post-install/` : modules pour Omarchy.
 - `macos/` : modules pour macOS, avec [ce qui reste à faire à la main](./macos/README.md#à-faire-à-la-main).
 - `common-no-omarchy/` : config partagée par les deux (zsh, tmux, Neovim, agents IA).
-- `docs/` : le site, généré par `python3 docs/build.py`.
-
-Les autres dossiers (`archlinux/`, `minimal/`, `minimal-app/`) et `update.sh`, `dotarchy-doctor.sh` à la racine viennent de l'ancienne installation Arch et Niri. Ils ne sont plus suivis.
+- `minisforum-ms-s1-max/` : correctif pour la carte réseau de cette machine.
+- `docs/` : le site, généré et publié par la CI à chaque push sur `main` (aperçu local : `python3 docs/build.py`).
 
 ## Ajouter un module
 
 Un fichier `modules/NN-nom.sh` : le numéro donne l'ordre, la 2e ligne (`# …`) la description affichée dans le menu et sur le site. `# Désactivé par défaut` en 3e ligne le décoche et le retire de `--all`.
+
+Sous Omarchy, un module définit deux fonctions et finit par `run "$@"` : `setup` fait le travail, `check` dit ce qui manque sans rien modifier (ni `sudo`, ni réseau). Les aides de `check` sont dans `omarchy-post-install/lib.sh`.
 
 Les raccourcis et commandes du site sont dans `docs/contenu.json`. Chaque ligne cite un texte de son fichier source : s'il disparaît, la génération échoue.
 
