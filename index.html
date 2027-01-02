@@ -1,374 +1,173 @@
 <!DOCTYPE html>
-<html lang="en-us" dir="ltr">
-
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Welcome to the Dotarchy manual. This documentation provides a guide to understanding, installing, and using the Dotarchy dotfiles.
-
-Source code
-This repository contains installation and configuration scripts for Arch Linux and macOS. The goal is to automate the setup of applications, fonts, development tools, and user configurations.
-The main goal is to have a modular and easy-to-maintain system that can be quickly set up on a new machine.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#343a40">
-<meta name="color-scheme" content="light dark"><meta property="og:url" content="https://c4software.github.io/dotarchy/">
-	<meta property="og:site_name" content="Dotarchy">
-	<meta property="og:title" content="Dotarchy Manual">
-	<meta property="og:description" content="Welcome to the Dotarchy manual. This documentation provides a guide to understanding, installing, and using the Dotarchy dotfiles.
-Source code
-This repository contains installation and configuration scripts for Arch Linux and macOS. The goal is to automate the setup of applications, fonts, development tools, and user configurations.
-The main goal is to have a modular and easy-to-maintain system that can be quickly set up on a new machine.">
-	<meta property="og:locale" content="en_us">
-	<meta property="og:type" content="website">
-<title>Dotarchy Manual | Dotarchy</title>
-<link rel="icon" href="/dotarchy/favicon.png" >
-<link rel="manifest" href="/dotarchy/manifest.json">
-<link rel="canonical" href="https://c4software.github.io/dotarchy/">
-<link rel="stylesheet" href="/dotarchy/book.min.4b276441b39b56ebf2f1e9e20b77b0ca120b670f3805a396c4b9bda53e573262.css" integrity="sha256-SydkQbObVuvy8eniC3ewyhILZw84BaOWxLm9pT5XMmI=" crossorigin="anonymous">
-  <script defer src="/dotarchy/fuse.min.js"></script>
-  <script defer src="/dotarchy/en.search.min.e5e12df9bee6fe13c65a7115bee69b656198c80d1559955041618eb480897744.js" integrity="sha256-5eEt&#43;b7m/hPGWnEVvuabZWGYyA0VWZVQQWGOtICJd0Q=" crossorigin="anonymous"></script>
-<link rel="alternate" type="application/rss+xml" href="https://c4software.github.io/dotarchy/index.xml" title="Dotarchy" />
-<!--
-Made with Book Theme
-https://github.com/alex-shpak/hugo-book
--->
-  
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-fork-ribbon-css/0.2.3/gh-fork-ribbon.min.css" />
-	<meta name="generator" content="Hugo 0.173.1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Dotarchy</title>
+<meta name="description" content="Post-installation d'Omarchy et de macOS par modules : applications, clavier Bépo, shell, tmux, Android et agents IA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%2317151a'/%3E%3Cpath d='M14 14h16v16H14zM34 14h16v16H34zM14 34h16v16H14z' fill='%235cc37a'/%3E%3Cpath d='M36 36h12v12H36z' fill='none' stroke='%23918d99' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light dark;
+ --bg:#ffffff; --ink:#181519; --ink2:#43404a; --muted:#6d6875;
+ --line:#d8d4dc; --line2:#ece9ef; --wash:#f3f1f5; --on:#1e7a34; --off:#8b8693;
+}
+@media (prefers-color-scheme:dark){
+ :root{
+  --bg:#141218; --ink:#efedf1; --ink2:#c9c5d0; --muted:#9c97a6;
+  --line:#35323e; --line2:#26232d; --wash:#1c1a22; --on:#5cc37a; --off:#7d7888;
+ }
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Avenir Next Condensed","Roboto Condensed","Archivo Narrow",
+ "Liberation Sans Narrow","Arial Narrow","Helvetica Neue Condensed","Helvetica Neue",
+ Helvetica,"Noto Sans","DejaVu Sans",system-ui,sans-serif;
+ font-stretch:87.5%;font-size:17px;line-height:1.55;overflow-wrap:break-word}
+main{max-width:1160px;margin:0 auto;padding:24px 16px 72px}
+@media (min-width:640px){main{padding:44px 28px 96px}}
+@media (min-width:900px){body{font-size:18px}}
+h1,h2,h3,h4{margin:0;line-height:1.1;font-weight:700;letter-spacing:-.015em;font-stretch:75%}
+h1{font-size:clamp(34px,6vw,46px)}
+h2{font-size:clamp(23px,4vw,29px);margin-bottom:6px}
+h3{font-size:21px;margin:30px 0 8px}
+h4{font-size:18px;line-height:1.35;letter-spacing:0}
+p{margin:8px 0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.16em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:2px}
+code,kbd,pre{font-family:ui-monospace,"SF Mono","DejaVu Sans Mono",Menlo,monospace;font-size:.88em}
+kbd{font-family:inherit;font-size:1em}
+pre{margin:12px 0;padding:14px 16px;border:1px solid var(--line);background:var(--wash);
+ font-size:15px;line-height:1.6;overflow-x:auto}
+pre code{font-size:1em}
+main>section{margin-top:56px;scroll-margin-top:16px}
+.skip{position:absolute;left:8px;top:-60px;z-index:9;background:var(--ink);color:var(--bg);
+ padding:10px 16px;text-decoration:none}
+.skip:focus{top:8px}
+.muted,.date{color:var(--muted)}
+.small{font-size:15px}
+.synthese{font-size:clamp(24px,3.6vw,34px);font-weight:700;line-height:1.2;max-width:30ch;margin:14px 0 8px}
+ul{list-style:none;margin:0;padding:0}
+.titre-bande{margin:30px 0 8px;font-size:clamp(20px,3vw,24px)}
+.legende{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 12px;font-size:15px}
+.legende i{display:inline-block;width:15px;height:15px;margin-right:8px;vertical-align:-2px}
+.carte{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px 36px;align-items:start}
+.bandes{display:grid;gap:14px}
+.bandes h3{font-size:16px;margin:0 0 4px}
+.bande{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+.bande a{display:block;height:38px}
+.bande a:hover,.bande a:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+[data-etat]{border:2px solid var(--off)}
+[data-etat=actif]{background:var(--on);border-color:var(--on)}
+@media (forced-colors:active){[data-etat=actif]{background:CanvasText;border-color:CanvasText;outline-color:Highlight;forced-color-adjust:none}}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));
+ gap:28px 36px;margin-top:18px}
+.tuiles>*,.panneau{border-top:2px solid var(--ink);padding-top:12px;min-width:0;scroll-margin-top:16px}
+.tuiles h3{font-size:19px;line-height:1.25;margin:0 0 4px}
+.tuiles p,.panneau p{margin:4px 0;font-size:16.5px;line-height:1.5;color:var(--ink2)}
+.tuiles .date,.tuiles .muted,.panneau .muted{font-size:15px;color:var(--muted)}
+.tuiles>:target{background:var(--wash);outline:10px solid var(--wash)}
+.tuiles pre{padding:12px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.panneau a{white-space:nowrap}
+.panneau h3{font-size:16.5px;margin:0}
+.chip{display:inline-block;font-size:14px;font-weight:700;line-height:1.55;padding:1px 9px;margin-bottom:8px;
+ border:1px solid var(--line);border-radius:3px;color:var(--ink2);white-space:nowrap}
+details{border-top:1px solid var(--line);margin-top:32px}
+summary{cursor:pointer;padding:16px 0;font-size:19px;font-weight:700}
+.journal li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:0 20px;
+ border-top:1px solid var(--line2);padding:9px 0;font-size:16px;line-height:1.45}
+@media (max-width:800px){.carte{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.tuiles{gap:22px}.journal li{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border-top:1px solid var(--line2);padding:8px 0;text-align:left;vertical-align:baseline;font-size:16px;line-height:1.45}
+th{width:44%;padding-right:16px;font-weight:700}
+th a{text-decoration-color:var(--off)}
+th a:hover{text-decoration-color:currentColor}
+th span{white-space:nowrap}
+td{color:var(--ink2)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;font-size:15px;color:var(--muted)}
+</style>
 </head>
+<body>
+<a class="skip" href="#installer">Aller au contenu</a>
+<main>
+<h1>Dotarchy</h1>
+<p class="synthese">13 modules pour Omarchy, 11 pour macOS, à choisir dans un menu.</p>
+<p class="muted">Dernier changement : <time datetime="2027-01-02">2 janv. 2027</time>.</p>
 
-<body dir="ltr" class="book-kind-home book-type-landing book-layout-">
-
-
-  <a class="github-fork-ribbon fixed" href="https://github.com/c4software/dotarchy" data-ribbon="Fork me on GitHub" title="Fork me on GitHub">Fork me on GitHub</a>
-
-  <input type="checkbox" class="hidden toggle" id="menu-control" />
-  <input type="checkbox" class="hidden toggle" id="toc-control" />
-  <main class="container flex">
-    
-<aside class="book-menu">
-  <div class="book-menu-content">
-    
-<nav>
-<h2 class="book-brand">
-  <a class="flex align-center" href="/dotarchy/"><span>Dotarchy</span>
-  </a>
-</h2>
-
-
-<div class="book-search hidden">
-  <input type="text" id="book-search-input" placeholder="Search" aria-label="Search" maxlength="64" data-hotkeys="s/" />
-  <div class="book-search-spinner hidden"></div>
-  <ul id="book-search-results"></ul>
+<h2 class="titre-bande">24 modules</h2>
+<ul class="legende">
+<li><i data-etat="actif" aria-hidden="true"></i><strong>21</strong> cochés par défaut</li>
+<li><i data-etat="inactif" aria-hidden="true"></i><strong>3</strong> à cocher soi-même</li>
+</ul>
+<div class="carte">
+<div class="bandes">
+<div><h3>Omarchy</h3><ul class="bande"><li><a href="#omarchy-system" data-etat="actif" title="system : coché" aria-label="system : coché"></a></li><li><a href="#omarchy-fcitx5" data-etat="actif" title="fcitx5 : coché" aria-label="fcitx5 : coché"></a></li><li><a href="#omarchy-shell" data-etat="actif" title="shell : coché" aria-label="shell : coché"></a></li><li><a href="#omarchy-keyboard" data-etat="actif" title="keyboard : coché" aria-label="keyboard : coché"></a></li><li><a href="#omarchy-desktop" data-etat="actif" title="desktop : coché" aria-label="desktop : coché"></a></li><li><a href="#omarchy-apps" data-etat="actif" title="apps : coché" aria-label="apps : coché"></a></li><li><a href="#omarchy-messaging" data-etat="actif" title="messaging : coché" aria-label="messaging : coché"></a></li><li><a href="#omarchy-editors" data-etat="actif" title="editors : coché" aria-label="editors : coché"></a></li><li><a href="#omarchy-remote" data-etat="actif" title="remote : coché" aria-label="remote : coché"></a></li><li><a href="#omarchy-file-manager" data-etat="actif" title="file-manager : coché" aria-label="file-manager : coché"></a></li><li><a href="#omarchy-android" data-etat="actif" title="android : coché" aria-label="android : coché"></a></li><li><a href="#omarchy-ai-agents" data-etat="actif" title="ai-agents : coché" aria-label="ai-agents : coché"></a></li><li><a href="#omarchy-docker" data-etat="inactif" title="docker : désactivé par défaut" aria-label="docker : désactivé par défaut"></a></li></ul></div>
+<div><h3>macOS</h3><ul class="bande"><li><a href="#macos-homebrew" data-etat="actif" title="homebrew : coché" aria-label="homebrew : coché"></a></li><li><a href="#macos-system" data-etat="actif" title="system : coché" aria-label="system : coché"></a></li><li><a href="#macos-shell" data-etat="actif" title="shell : coché" aria-label="shell : coché"></a></li><li><a href="#macos-keyboard" data-etat="actif" title="keyboard : coché" aria-label="keyboard : coché"></a></li><li><a href="#macos-shortcuts" data-etat="actif" title="shortcuts : coché" aria-label="shortcuts : coché"></a></li><li><a href="#macos-aerospace" data-etat="inactif" title="aerospace : désactivé par défaut" aria-label="aerospace : désactivé par défaut"></a></li><li><a href="#macos-simple-ui" data-etat="inactif" title="simple-ui : désactivé par défaut" aria-label="simple-ui : désactivé par défaut"></a></li><li><a href="#macos-apps" data-etat="actif" title="apps : coché" aria-label="apps : coché"></a></li><li><a href="#macos-android" data-etat="actif" title="android : coché" aria-label="android : coché"></a></li><li><a href="#macos-ai-agents" data-etat="actif" title="ai-agents : coché" aria-label="ai-agents : coché"></a></li><li><a href="#macos-containers" data-etat="actif" title="containers : coché" aria-label="containers : coché"></a></li></ul></div>
 </div>
-<script>document.querySelector(".book-search").classList.remove("hidden")</script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  <ul>
-    
-      
-        <li>
-          
-  
-  
-
-  
-    <a href="/dotarchy/docs/system/" class="">The System</a>
-  
-
-        </li>
-      
-    
-      
-        <li>
-          
-  
-  
-
-  
-    <a href="/dotarchy/docs/user/" class="">The User</a>
-  
-
-        </li>
-      
-    
-      
-        <li>
-          
-  
-  
-
-  
-    <a href="/dotarchy/docs/look/" class="">The Look</a>
-  
-
-        </li>
-      
-    
-      
-        <li>
-          
-  
-  
-
-  
-    <a href="/dotarchy/docs/apps/" class="">The Apps</a>
-  
-
-        </li>
-      
-    
-      
-        <li>
-          
-  
-  
-
-  
-    <a href="/dotarchy/docs/niri/" class="">Niri</a>
-  
-
-        </li>
-      
-    
-      
-        <li>
-          
-  
-  
-
-  
-    <a href="/dotarchy/docs/keybindings/" class="">Keybindings</a>
-  
-
-        </li>
-      
-    
-  </ul>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</nav>
-
-
-
-
-  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
-
-
-
-  </div>
-</aside>
- 
-
-    <div class="book-page">
-      <header class="book-header">
-        
-<div class="flex align-center justify-between">
-  <label for="menu-control">
-    <img src="/dotarchy/svg/menu.svg" class="book-icon" alt="Menu" />
-  </label>
-
-  <h3>Dotarchy Manual</h3>
-
-  <label for="toc-control">
-    
-    <img src="/dotarchy/svg/toc.svg" class="book-icon" alt="Table of Contents" />
-    
-  </label>
+<div class="panneau">
+<h3>À cocher soi-même</h3>
+<p><a href="#omarchy-docker">docker</a> (Omarchy), <a href="#macos-aerospace">aerospace</a> (macOS), <a href="#macos-simple-ui">simple-ui</a> (macOS).</p>
+</div>
 </div>
 
-
-
-<aside class="hidden clearfix">
-  
-
-<nav id="TableOfContents">
-  <ul>
-    <li><a href="#installation">Installation</a></li>
-    <li><a href="#install-only-specific-parts">Install only specific parts</a></li>
-    <li><a href="#only-update-niri-configuration">Only update Niri configuration</a></li>
-    <li><a href="#dotfiles-and-niri-update">Dotfiles and Niri update</a></li>
-    <li><a href="#check-your-setup">Check your setup</a></li>
-  </ul>
-</nav>
-
-
-
-</aside>
-
- 
-      </header>
-
-      
-      
-<article class="markdown book-article"><p>Welcome to the Dotarchy manual. This documentation provides a guide to understanding, installing, and using the Dotarchy dotfiles.</p>
-<p><img src="./screenshot.jpg" alt="Screenshot" /></p>
-<p><a href="https://github.com/c4software/dotarchy">Source code</a></p>
-<p>This repository contains installation and configuration scripts for Arch Linux and macOS. The goal is to automate the setup of applications, fonts, development tools, and user configurations.</p>
-<p>The main goal is to have a modular and easy-to-maintain system that can be quickly set up on a new machine.</p>
-<p>⚠️ The Niri setup is massively extracted/inspired from the excellent <a href="https://omarchy.org/">Omarchy project</a> by <a href="https://github.com/dhh">@dhh</a>.</p>
-<p><a href="./docs/keybindings/">Niri Keybindings reference</a></p>
-<h2 id="installation">
-  Installation
-  
-  <a class="anchor" href="#installation">#</a>
-  
-</h2>
-<p>To set up Dotarchy on your system, follow these steps:</p>
-<ol>
-<li>
-<p><strong>Clone the Repository</strong>: Start by cloning the Dotarchy repository to your local machine using the following command:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>git clone https://github.com/c4software/dotarchy.git ~/dotarchy
-</span></span></code></pre></div></li>
-<li>
-<p><strong>Run the Setup Script</strong>: Navigate to the cloned directory and execute the setup script. This script will automatically detect your operating system and install the necessary packages and configurations.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>cd ~/dotarchy
-</span></span><span style="display:flex"><span>./setup.sh
-</span></span></code></pre></div></li>
-<li>
-<p><strong>Follow On-Screen Instructions</strong>: The setup script may prompt you for additional input or confirmation during the installation process. Follow the on-screen instructions to complete the setup.</p>
-</li>
-</ol>
-<h2 id="install-only-specific-parts">
-  Install only specific parts
-  
-  <a class="anchor" href="#install-only-specific-parts">#</a>
-  
-</h2>
-<p>If you want to install only specific parts of Dotarchy, such as the Niri setup on Arch Linux, you can navigate to the relevant directory and run the dedicated setup script. For example:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>cd ~/dotarchy/
-</span></span><span style="display:flex"><span><span style="color:#f92672">(</span>source /install/tilling/setup.sh <span style="color:#f92672">&amp;&amp;</span> setup<span style="color:#f92672">)</span>
-</span></span></code></pre></div><h2 id="only-update-niri-configuration">
-  Only update Niri configuration
-  
-  <a class="anchor" href="#only-update-niri-configuration">#</a>
-  
-</h2>
-<p>To update only the Niri configuration files without installing packages, you can run:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>./update.sh
-</span></span></code></pre></div><h2 id="dotfiles-and-niri-update">
-  Dotfiles and Niri update
-  
-  <a class="anchor" href="#dotfiles-and-niri-update">#</a>
-  
-</h2>
-<p>To update the dotfiles and Niri setup, run:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>./update.sh --all
-</span></span></code></pre></div><h2 id="check-your-setup">
-  Check your setup
-  
-  <a class="anchor" href="#check-your-setup">#</a>
-  
-</h2>
-<p>You can run <code>./dotarchy-doctor.sh</code> to check if your current setup is correct and if all necessary components are installed.</p>
-</article>
- 
-      
-
-      <footer class="book-footer">
-        
-<div class="flex flex-wrap justify-between">
-
-
-
-
-
+<section id="installer">
+<h2>Installer</h2>
+<p class="muted">Les scripts remplacent des fichiers de configuration, sans toujours garder de copie sous
+Omarchy. À lire avant de les lancer sur une machine déjà réglée.</p>
+<pre tabindex="0"><code>git clone https://github.com/c4software/dotarchy.git ~/dotarchy</code></pre>
+<div class="tuiles">
+<div><h3>Omarchy</h3>
+<pre tabindex="0"><code>~/dotarchy/omarchy-post-install/setup.sh</code></pre></div>
+<div><h3>macOS</h3>
+<pre tabindex="0"><code>~/dotarchy/macos/setup.sh</code></pre>
+<p>Installe Homebrew s'il manque. Quelques autorisations restent
+<a href="https://github.com/c4software/dotarchy/blob/main/macos/README.md#à-faire-à-la-main">à donner à la main</a>.</p></div>
+<div><h3>Options, sans le menu</h3>
+<table>
+<tr><th scope="row"><code>shell keyboard</code></th><td>Seulement ces modules</td></tr>
+<tr><th scope="row"><code><span>--all</span></code></th><td>Tous ceux cochés par défaut</td></tr>
+<tr><th scope="row"><code><span>--list</span></code></th><td>La liste, sans rien installer</td></tr>
+</table></div>
 </div>
+</section>
 
+<section id="omarchy">
+<h2>Modules Omarchy</h2>
+<ul class="tuiles"><li id="omarchy-system"><h3><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/10-system.sh">system</a></h3><p>Système : paquets de base, services coupés, modules noyau, logind, SDDM, udev Espressif.</p><p class="date"><time datetime="2026-12-10">10 déc. 2026</time></p></li><li id="omarchy-fcitx5"><h3><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/15-fcitx5.sh">fcitx5</a></h3><p>Désactive fcitx5 (méthode de saisie d&#x27;Omarchy).</p><p class="date"><time datetime="2027-01-02">2 janv. 2027</time></p></li><li id="omarchy-shell"><h3><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/20-shell.sh">shell</a></h3><p>Shell : zsh, ssh-agent, commandes de ~/.local/bin, tmux, Herdr.</p><p class="date"><time datetime="2027-01-02">2 janv. 2027</time></p></li><li id="omarchy-keyboard"><h3><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/30-keyboard.sh">keyboard</a></h3><p>Clavier : Bépo Dev (session), Bépo (TTY et SDDM), NuPhy, clavier Apple.</p><p class="date"><time datetime="2026-11-28">28 nov. 2026</time></p></li><li id="omarchy-desktop"><h3><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/40-desktop.sh">desktop</a></h3><p>Bureau : thème, plugin alt-tab, configuration Hyprland, veille du shell.</p><p class="date"><time datetime="2026-11-28">28 nov. 2026</time></p></li><li id="omarchy-apps"><h3><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/50-apps.sh">apps</a></h3><p>Applications : terminaux, Neovim, OnlyOffice, Spotify.</p><p class="date"><time datetime="2027-01-02">2 janv. 2027</time></p></li><li id="omarchy-messaging"><h3><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/51-messaging.sh">messaging</a></h3><p>Messageries : Slack, Telegram, Signal.</p><p class="date"><time datetime="2027-01-02">2 janv. 2027</time></p></li><li id="omarchy-editors"><h3><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/52-editors.sh">editors</a></h3><p>Éditeurs : VS Code, JetBrains Toolbox.</p><p class="date"><time datetime="2027-01-02">2 janv. 2027</time></p></li><li id="omarchy-remote"><h3><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/53-remote.sh">remote</a></h3><p>Réseau et accès distant : Tailscale, Seafile, Remmina (RDP et VNC).</p><p class="date"><time datetime="2027-01-02">2 janv. 2027</time></p></li><li id="omarchy-file-manager"><h3><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/55-file-manager.sh">file-manager</a></h3><p>Gestionnaire de fichiers : Strata à la place de Folio.</p><p class="date"><time datetime="2026-12-10">10 déc. 2026</time></p></li><li id="omarchy-android"><h3><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/60-android.sh">android</a></h3><p>Android : CLI, adb/fastboot du SDK, Java, Gradle, scrcpy.</p><p class="date"><time datetime="2026-11-28">28 nov. 2026</time></p></li><li id="omarchy-ai-agents"><h3><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/70-ai-agents.sh">ai-agents</a></h3><p>Agents IA : extensions et MCP llm-proxy pour pi, omp, Codex et opencode, clé de compte.</p><p class="date"><time datetime="2026-12-29">29 déc. 2026</time></p></li><li id="omarchy-docker"><span class="chip">désactivé par défaut</span><h3><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/90-docker.sh">docker</a></h3><p>Docker rootless à côté du Docker root d&#x27;Omarchy.</p><p class="date"><time datetime="2027-01-02">2 janv. 2027</time></p></li></ul>
+</section>
 
+<section id="macos">
+<h2>Modules macOS</h2>
+<p class="muted">Un <code>~/.zshrc</code> ou une config Ghostty, tmux, Hammerspoon ou AeroSpace déjà en place
+est gardé une fois en <code>.bak</code>.</p>
+<ul class="tuiles"><li id="macos-homebrew"><h3><a href="https://github.com/c4software/dotarchy/blob/main/macos/modules/10-homebrew.sh">homebrew</a></h3><p>Homebrew : installation, puis paquets, applications et fonts du Brewfile.</p><p class="date"><time datetime="2026-12-26">26 déc. 2026</time></p></li><li id="macos-system"><h3><a href="https://github.com/c4software/dotarchy/blob/main/macos/modules/15-system.sh">system</a></h3><p>Système : Dock, Finder, répétition des touches.</p><p class="date"><time datetime="2026-12-25">25 déc. 2026</time></p></li><li id="macos-shell"><h3><a href="https://github.com/c4software/dotarchy/blob/main/macos/modules/20-shell.sh">shell</a></h3><p>Shell : zsh (config partagée et surcharge macOS), commandes de ~/.local/bin, tmux.</p><p class="date"><time datetime="2026-12-25">25 déc. 2026</time></p></li><li id="macos-keyboard"><h3><a href="https://github.com/c4software/dotarchy/blob/main/macos/modules/30-keyboard.sh">keyboard</a></h3><p>Clavier : Bépo Dev, Verr. Maj. en AltGr (Option droite).</p><p class="date"><time datetime="2026-12-25">25 déc. 2026</time></p></li><li id="macos-shortcuts"><h3><a href="https://github.com/c4software/dotarchy/blob/main/macos/modules/40-shortcuts.sh">shortcuts</a></h3><p>Raccourcis : terminal, navigateur et Finder au clavier (Hammerspoon), sans tuiles.</p><p class="date"><time datetime="2026-12-27">27 déc. 2026</time></p></li><li id="macos-aerospace"><span class="chip">désactivé par défaut</span><h3><a href="https://github.com/c4software/dotarchy/blob/main/macos/modules/45-aerospace.sh">aerospace</a></h3><p>AeroSpace : fenêtres en tuiles, bureaux et raccourcis proches d&#x27;Hyprland.</p><p class="date"><time datetime="2026-12-27">27 déc. 2026</time></p></li><li id="macos-simple-ui"><span class="chip">désactivé par défaut</span><h3><a href="https://github.com/c4software/dotarchy/blob/main/macos/modules/47-simple-ui.sh">simple-ui</a></h3><p>Interface sobre : Liquid Glass opaque, moins d&#x27;arrondis et d&#x27;animations.</p><p class="date"><time datetime="2026-12-27">27 déc. 2026</time></p></li><li id="macos-apps"><h3><a href="https://github.com/c4software/dotarchy/blob/main/macos/modules/50-apps.sh">apps</a></h3><p>Applications : Ghostty, Neovim (LazyVim), alias git, Node.</p><p class="date"><time datetime="2026-12-26">26 déc. 2026</time></p></li><li id="macos-android"><h3><a href="https://github.com/c4software/dotarchy/blob/main/macos/modules/60-android.sh">android</a></h3><p>Android : CLI, adb/fastboot du SDK, Java, Gradle, scrcpy.</p><p class="date"><time datetime="2026-12-26">26 déc. 2026</time></p></li><li id="macos-ai-agents"><h3><a href="https://github.com/c4software/dotarchy/blob/main/macos/modules/70-ai-agents.sh">ai-agents</a></h3><p>Agents IA : Claude Code, Codex, opencode, pi, omp, et leur configuration llm-proxy.</p><p class="date"><time datetime="2026-12-26">26 déc. 2026</time></p></li><li id="macos-containers"><h3><a href="https://github.com/c4software/dotarchy/blob/main/macos/modules/90-containers.sh">containers</a></h3><p>Conteneurs : OrbStack (docker et docker compose, sans sudo).</p><p class="date"><time datetime="2026-12-25">25 déc. 2026</time></p></li></ul>
+</section>
 
+<section id="raccourcis">
+<h2>Raccourcis clavier</h2>
+<div class="tuiles"><div><h3>Omarchy (Hyprland)</h3><p class="muted">En plus de ceux d&#x27;Omarchy.</p><table><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/configs/hypr/customisation.lua"><kbd>Alt + Tab</kbd></a></th><td>Sélecteur de fenêtres avec aperçus (greffon hyprland-alttab)</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/configs/hypr/customisation.lua"><kbd>Alt + ← / →</kbd></a></th><td>Bureau précédent / suivant</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/configs/hypr/customisation.lua"><kbd>Super + Alt + ← / →</kbd></a></th><td>Envoyer la fenêtre au bureau précédent / suivant</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/configs/hypr/customisation.lua"><kbd>Alt + ↑ / ↓</kbd></a></th><td>Pleine largeur</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/configs/hypr/customisation.lua"><kbd>Alt + Maj + flèches</kbd></a></th><td>Redimensionner la fenêtre</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/configs/hypr/customisation.lua"><kbd>Alt + Maj + 4</kbd></a></th><td>Menu de capture</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/configs/hypr/customisation.lua"><kbd>Super + $</kbd></a></th><td>Console Quake, dans tmux</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/configs/hypr/customisation.lua"><kbd>Super + Maj + $</kbd></a></th><td>Envoyer la fenêtre dans la console Quake</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/configs/hypr/customisation.lua"><kbd>Super + Maj + F</kbd></a></th><td>Fichiers (Strata)</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/configs/hypr/customisation.lua"><kbd>Super + Alt + Maj + F</kbd></a></th><td>Fichiers, dans le dossier du terminal</td></tr></table></div><div><h3>macOS</h3><p class="muted">Modules shortcuts et apps (Ghostty).</p><table><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/macos/configs/hammerspoon/init.lua"><kbd>Cmd + Ctrl + Entrée</kbd></a></th><td>Ghostty</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/macos/configs/hammerspoon/init.lua"><kbd>Cmd + Ctrl + B</kbd></a></th><td>Nouvelle fenêtre Chrome</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/macos/configs/hammerspoon/init.lua"><kbd>Cmd + Ctrl + Maj + F</kbd></a></th><td>Finder</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/macos/configs/ghostty/macos.conf"><kbd>Cmd + $</kbd></a></th><td>Console Quake</td></tr></table></div><div><h3>tmux</h3><p class="muted">Préfixe : Ctrl + Espace ou Ctrl + B.</p><table><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/tmux/tmux.conf"><kbd>Ctrl + T</kbd></a></th><td>Nouvelle fenêtre, dans le même dossier</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/tmux/tmux.conf"><kbd>Alt + 1 à 9</kbd></a></th><td>Aller à la fenêtre N</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/tmux/tmux.conf"><kbd>Alt + ← / →</kbd></a></th><td>Fenêtre précédente / suivante</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/tmux/tmux.conf"><kbd>Alt + ↑ / ↓</kbd></a></th><td>Session précédente / suivante</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/tmux/tmux.conf"><kbd>Alt + Entrée</kbd></a></th><td>Couper en deux, l&#x27;un sous l&#x27;autre</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/tmux/tmux.conf"><kbd>Alt + Maj + Entrée</kbd></a></th><td>Couper en deux, côte à côte</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/tmux/tmux.conf"><kbd>Alt + Échap</kbd></a></th><td>Fermer le panneau</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/tmux/tmux.conf"><kbd>Ctrl + Alt + flèches</kbd></a></th><td>Changer de panneau (avec Maj : le redimensionner)</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/tmux/herdr.conf"><kbd>Ctrl + K</kbd></a></th><td>Palette : aller à une fenêtre ou à un agent</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/tmux/herdr.conf"><kbd>Préfixe, puis A</kbd></a></th><td>Barre latérale des agents Herdr</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/tmux/herdr.conf"><kbd>Préfixe, puis Maj + A</kbd></a></th><td>Démarrer un nouvel agent</td></tr></table></div></div>
+</section>
 
+<section id="commandes">
+<h2>Commandes du shell</h2>
+<div class="tuiles"><div><h3>Projets et tmux</h3><table><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/aliases"><code>t</code></a></th><td>Ouvre ou rejoint la session tmux « Work »</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/aliases"><code>p</code></a></th><td>Choisit un projet (aussi Ctrl + F)</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/modules/20-shell.sh"><code>try</code></a></th><td>Dossiers datés pour les essais jetables</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/tmux"><code>tdl claude</code></a></th><td>Neovim, un agent et un terminal dans une fenêtre tmux</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/tmux"><code>tn</code></a></th><td>Neovim et deux terminaux</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/tmux"><code>tsl 4 claude</code></a></th><td>La même commande dans plusieurs panneaux</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/worktrees"><code>ga branche</code></a></th><td>Crée un worktree Git et y entre</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/worktrees"><code>gd</code></a></th><td>Supprime le worktree courant et sa branche</td></tr></table></div><div><h3>Réseau</h3><table><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/ssh"><code>ssh</code></a></th><td>Sans argument : choisit un hôte dans l&#x27;historique (aussi Ctrl + E)</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/ssh-port-forwarding"><code>fip hôte 3000</code></a></th><td>Redirige un port distant vers la machine</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/ssh-port-forwarding"><code>lip</code></a></th><td>Liste les redirections en cours</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/ssh-port-forwarding"><code>dip 3000</code></a></th><td>Arrête une redirection</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/rsyncing"><code>rsw src dest</code></a></th><td>Synchronise un dossier à chaque modification</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/tailscale"><code>tailscale funnel 3000</code></a></th><td>Publie un service local, avec Headscale aussi</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/ports"><code>killp 3000</code></a></th><td>Arrête ce qui écoute sur un port</td></tr></table></div><div><h3>Outils</h3><table><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/clipboard"><code>copy fichier</code></a></th><td>Copie un fichier, ou l&#x27;entrée standard, dans le presse-papiers</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/compression"><code>compress dossier</code></a></th><td>Archive en .tar.gz (decompress pour l&#x27;inverse)</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/media"><code>img2webp image</code></a></th><td>Convertit une image en WebP (aussi img2jpg, img2png)</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/printing"><code>printreal fichier</code></a></th><td>Imprime à taille réelle</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/common-no-omarchy/config/zsh/fns/android"><code>android-emu</code></a></th><td>Choisit et démarre un émulateur Android</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/bin/android-desktop-mode"><code>android-desktop-mode on</code></a></th><td>Mode bureau d&#x27;un téléphone Android dans une fenêtre</td></tr><tr><th scope="row"><a href="https://github.com/c4software/dotarchy/blob/main/omarchy-post-install/bin/llm-proxy-key"><code>llm-proxy-key</code></a></th><td>Pose la clé de compte llm-proxy</td></tr></table></div></div>
+</section>
 
-  
-  
-  
+<section id="changements">
+<h2>Derniers changements</h2>
+<ul class="tuiles"><li><p class="date"><time datetime="2027-01-02">2 janv. 2027</time></p><h3><a href="https://github.com/c4software/dotarchy/commit/b04010521f1eaa3d2f330552da726e145b401005">fcitx5 : variables IM réellement retirées</a></h3><p>Lien vers /dev/null qui masque le fichier d&#x27;Omarchy, les affectations vides étaient ignorées par systemd</p></li><li><p class="date"><time datetime="2027-01-02">2 janv. 2027</time></p><h3><a href="https://github.com/c4software/dotarchy/commit/e2593613b083b74f0ca18213c12b680bef51905d">omarchy-post-install : clés SSH à charger au démarrage de l&#x27;agent choisies pendant le setup</a></h3><p>Fichier généré sur la machine et non versionné</p></li><li><p class="date"><time datetime="2027-01-02">2 janv. 2027</time></p><h3><a href="https://github.com/c4software/dotarchy/commit/f386b7cb65fdc762634de99aeee4d541ecf4ceb6">omarchy-post-install : docker désactivé par défaut</a></h3><p>(décoché dans le menu, ignoré par --all), modules messaging, editors et remote, OnlyOffice et Spotify installés par apps, OnlyOffice à l&#x27;échelle de l&#x27;écran actif, clés de ~/.ssh/config chargées au démarrage de ssh-agent</p></li><li><p class="date"><time datetime="2026-12-29">29 déc. 2026</time></p><h3><a href="https://github.com/c4software/dotarchy/commit/a44c0b34a49e63845f4535095b8b669879df1459">zsh : alias claude-local retiré</a></h3></li><li><p class="date"><time datetime="2026-12-29">29 déc. 2026</time></p><h3><a href="https://github.com/c4software/dotarchy/commit/29cea253480bec938004d094e8ac949bafd4be3e">llm-proxy : adresse HTTPS complète</a></h3><p>(http://llmproxy ne répond plus), LLM_PROXY_URL exportée pour pi, omp et opencode, Codex lit ses modèles sur le proxy (model_catalog_url) au lieu d&#x27;un catalogue à télécharger</p></li><li><p class="date"><time datetime="2026-12-27">27 déc. 2026</time></p><h3><a href="https://github.com/c4software/dotarchy/commit/cb72c247335058fda6e45986f3bf9a80a434ba0e">macOS : module simple-ui en option (désactivé par défaut)</a></h3><p>Transparence et animations réduites, barres latérales non flottantes, fenêtres moins arrondies, captures sans ombre, undo pour revenir en arrière</p></li></ul>
+<details><summary>Les 24 changements précédents</summary>
+<ul class="journal"><li><span class="muted"><time datetime="2026-12-27">27 déc. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/99624aad4b6fa8280b79686a690e9526550901e4">macOS : AeroSpace désactivé par défaut (module aerospace, décoché dans le menu et ignoré par --all), module shortcuts avec Hammerspoon pour Ghostty, Chrome et Finder au clavier</a></span></li><li><span class="muted"><time datetime="2026-12-27">27 déc. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/385a13158aad8626359e86dda84789cf6dcd7c87">macOS : Slack, Seafile (client de synchronisation) et Tailscale dans le Brewfile, étapes de premier lancement dans le README</a></span></li><li><span class="muted"><time datetime="2026-12-26">26 déc. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/84be21fba39defbf59f2c0f55d801bb0316613df">Setups macOS et omarchy-post-install : menu gum pour choisir les modules (gum installé d&#x27;abord s&#x27;il manque, tout coché par défaut), --all lance tout sans menu</a></span></li><li><span class="muted"><time datetime="2026-12-25">25 déc. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/fd9391e242a6009010a7c334f2cc62b27f5f6878">macOS : setup refait sur le modèle d&#x27;omarchy-post-install</a></span></li><li><span class="muted"><time datetime="2026-12-25">25 déc. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/2647b26b83a5c62b8ccb4ccf7e480dd353f7a7b3">omarchy-post-install : le code de sortie d&#x27;un module en échec s&#x27;affiche (il valait toujours 0, écrasé par $(name_of))</a></span></li><li><span class="muted"><time datetime="2026-12-16">16 déc. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/53d889b384415e178684959ddac696a618b61fbc">Fix Super + $</a></span></li><li><span class="muted"><time datetime="2026-12-10">10 déc. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/212495cff0dea9cf56fec23fdef537d36da97753">Strata remplace Folio : Super+Shift+F et Super+Alt+Shift+F (cwd) lancent Strata, nouveau module file-manager (installe strata, dossiers et corbeille par défaut via xdg-mime, portail FileChooser par strata --install-portal)</a></span></li><li><span class="muted"><time datetime="2026-12-10">10 déc. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/2ed57dbee57817eb57c5c2867162ae85713f0fe2">Spotify en Wayland natif (spotify-flags.conf) : en XWayland il suivait GDK_SCALE=2 de l&#x27;environnement systemd et s&#x27;affichait en double sur un écran à l&#x27;échelle 1</a></span></li><li><span class="muted"><time datetime="2026-12-10">10 déc. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/b49573669849db87cb7b6e69a80189677ae82c0e">Système : règle udev Espressif (303a, uaccess)</a></span></li><li><span class="muted"><time datetime="2026-11-29">29 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/d096951f84a9b94feabcb75683fd79c0fd96cb9b">Herdr : agy (Antigravity CLI) rejoint les agents</a></span></li><li><span class="muted"><time datetime="2026-11-28">28 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/e50e5f9efe30ab01c72a5f60768b31e1c5bf408a">Post-install Omarchy découpé en modules : setup.sh ne fait plus que lancer modules/NN-*.sh dans l&#x27;ordre (system, fcitx5, shell, keyboard, desktop, apps, android, ai-agents, docker) ; ./setup.sh &lt;module…&gt; pour n&#x27;en lancer que certains, --list pour les lister, chaque module se lance aussi seul. disable-fcitx5.sh et docker-rootless.sh deviennent des modules, keyboard.sh est intégré au module keyboard ; Docker rootless ne demande confirmation que lancé avec tous les modules. OnlyOffice passe en barre de titre système (titlebar=system) : avec la sienne, il se croit en fenêtre restaurée sous Hyprland et garde son cadre au lieu de remplir sa tuile</a></span></li><li><span class="muted"><time datetime="2026-11-26">26 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/5e07cd10a4483d603c0df83609da65633c03592a">Codex : le catalogue des modèles vient de la page du proxy (Configuration → Clients → Codex CLI, llm-proxy-models.json, niveaux de chaque modèle déclarés par son backend avec model_efforts, modèles au choix), plus de catalogue-local.json versionné ni copié ; le post-install pointe model_catalog_json sur ~/.codex/llm-proxy-models.json et rappelle de le télécharger s&#x27;il manque</a></span></li><li><span class="muted"><time datetime="2026-11-26">26 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/de3ddedb84e7e6071f40ca534e9ea93079503d87">hypr : retire resize_on_border, reformatte la garde de la qconsole</a></span></li><li><span class="muted"><time datetime="2026-11-26">26 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/8a15cd684fcc2da1421c185a791a1545ad42a648">codex : catalogue mis à jour par codex-catalogue-update</a></span></li><li><span class="muted"><time datetime="2026-11-26">26 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/7d1203baec48f92a49e8f70577e8249ef8f4f2a9">Java et Gradle des builds Android par mise : le post-install pose java@temurin-21 et gradle@latest (JAVA_HOME posé par mise), et la fonction zsh enable-java disparaît, qui exportait le JBR d&#x27;Android Studio et un Gradle téléchargé à la main dans le PATH. 21 et non le JBR, passé en Java 25 : la version que toutes les versions de Gradle et d&#x27;AGP en usage acceptent, la même que dans la dev-box. L&#x27;OpenJDK système (jdk-openjdk, tiré par ghidra) reste. Vérifié : tailscale-auto-rules ./gradlew assembleDebug avec JAVA_HOME sur ~/.local/share/mise/installs/java/temurin-21, apksigner des build-tools 37 sans contournement</a></span></li><li><span class="muted"><time datetime="2026-11-26">26 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/7284f681410ae458eaf23fa29b8720348f812ca5">Android : une source par outil, plus de paquet pacman. Le post-install retire scrcpy et android-tools de pacman, lie adb et fastboot du SDK (~/Android/Sdk/platform-tools, celui d&#x27;Android Studio et du CLI android) dans ~/.local/bin, installe par mise le CLI android (android-cli) et scrcpy (github:Genymobile/scrcpy, seul le binaire exposé), et pose ADB dans l&#x27;env global de mise pour que scrcpy prenne l&#x27;adb du SDK et non celui de son archive, d&#x27;une autre version que le serveur. android-desktop-mode reprend la version de la machine (--turn-screen-off --stay-awake, raccourcis Alt+Shift+o et Alt+o dans l&#x27;en-tête) et propose mise quand scrcpy manque. android-emu passe par le CLI : android emulator list pour le choix gum, android emulator start pour le lancement, qui rend la main une fois l&#x27;appareil prêt (arguments passés à start : --cold, --headless). Vérifié : android emulator start --headless medium_phone puis adb devices (emulator-5554) et android emulator stop</a></span></li><li><span class="muted"><time datetime="2026-11-25">25 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/e7b51896785e0c8e1300158ebc1d3e9ccc7cbe06">zsh fns : screensaver quitte proprement par q, Échap ou Ctrl+C (tty en -isig, Ctrl+C lu comme \x03 et sondé toutes les 0,1 s au lieu d&#x27;une sortie depuis un trap qui bloquait zsh dans le read en cours, terminal rétabli en fin de boucle) ; tailscale reprend la version de la machine : domaine MagicDNS non public (.arpa, .internal, .local, .lan) servi en URL tailnet, URL tailnet affichée à côté de l&#x27;URL publique quand elles diffèrent, refus de relancer un partage déjà au premier plan dans un autre terminal, commentaires de config (~/.tsserve.env, cache du suffixe après un changement de base_domain)</a></span></li><li><span class="muted"><time datetime="2026-11-25">25 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/bec89726666963111c96cff2db7b4918b7f18309">omp : réglages versionnés (config.omp.yml) posés par le post-install s&#x27;ils manquent : modèle par défaut Flash-Next :high via llm-proxy, délai du premier événement 900 s, sous-agents task/explore/scout en :medium et 2 au plus en même temps (gufo sert Flash-Next en 3 sessions, une place reste au fil principal) ; config existante : seul le bloc task est ajouté s&#x27;il manque</a></span></li><li><span class="muted"><time datetime="2026-11-23">23 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/969486dff990e5b83bfbe7c481b46e1bb75047bc">zsh fns screensaver : q ou Échap quittent la boucle (même pendant une animation, ttfx en arrière-plan), toute autre touche passe à la scène suivante ; terminal rétabli à la sortie (stty, curseur, couleurs)</a></span></li><li><span class="muted"><time datetime="2026-11-23">23 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/5e87a3d3ce68ba131d14a2c58c6396629d2e2351">zsh fns screensaver : boucle ttfx (effet aléatoire) sur des scènes tirées au hasard dans ~/.config/zsh/screensavers (DNS, ça marche chez moi, RTFM, 418, SEGFAULT, ventilos, agents, vendredi), générées par gen.py ; Ctrl+C rétablit le curseur</a></span></li><li><span class="muted"><time datetime="2026-11-21">21 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/bf1cfa84de76f558257acf00ec4c2a8248560137">tmux herdr : barre des agents groupée par état comme herdr-app (Needs you / Working / Idle…, nom · titre, @machine ; option « Group by machine »), « Rename… » d&#x27;un agent (label herdr.name + fenêtre + onglet herdr-app), confirmations et saisies en dialogues centrés au lieu de la ligne d&#x27;état ; Ctrl+Shift+T = palette comme Ctrl+K (Ghostty l&#x27;envoie en CSI-u, ajouté par le post-install Omarchy) ; options : largeur 62, fantômes après 12 h</a></span></li><li><span class="muted"><time datetime="2026-11-19">19 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/94b8fb7b129b7cb27b3032ee8c7c79d8317aa94a">tmux herdr : ligne « 󰊠 Remove ghosts (N) » dans la barre des agents et Ctrl+K (fantômes locaux, tous âges, après confirmation ; herdr ghosts-clean --all) ; fantôme au repos = un shell au premier plan (bash lance zsh : l&#x27;ancienne comparaison bloquait tout nettoyage)</a></span></li><li><span class="muted"><time datetime="2026-11-16">16 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/6bb6554c8393c80b232b6460235775caf5bbe474">post-install : les extensions llm-proxy.ts (pi / omp, opencode) téléchargées depuis le dépôt llm-proxy (master, proxy/llm_proxy/ui/web/static/config/), où elles vivent désormais à côté de la page Configuration → Clients ; copies de config/pi et config/opencode/plugins retirées. Téléchargement impossible : le fichier en place est gardé</a></span></li><li><span class="muted"><time datetime="2026-11-16">16 nov. 2026</time></span><span><a href="https://github.com/c4software/dotarchy/commit/7938f5c94b98ef23c9a3689c2eadf6aec73e220d">zsh fns tailscale : `tailscale funnel` maison sur tailscale serve ( Headscale pas de vrai funnel )</a></span></li></ul>
+<p><a href="https://github.com/c4software/dotarchy/commits/main">Tout l'historique sur GitHub</a></p>
+</details>
+</section>
 
-
-
-
-  <script>(function(){function e(e){const t=window.getSelection(),n=document.createRange();n.selectNodeContents(e),t.removeAllRanges(),t.addRange(n)}document.querySelectorAll("pre code").forEach(t=>{t.addEventListener("click",function(){if(window.getSelection().toString())return;e(t.parentElement),navigator.clipboard&&navigator.clipboard.writeText(t.parentElement.textContent)})})})()</script>
-
-
- 
-        
-      </footer>
-
-      
-
-<div class="book-comments">
-
-</div>
-
- 
-      <label for="menu-control" class="hidden book-menu-overlay"></label>
-    </div>
-
-    
-
-<aside class="book-toc">
-  <div class="book-toc-content">
-    
-
-<nav id="TableOfContents">
-  <ul>
-    <li><a href="#installation">Installation</a></li>
-    <li><a href="#install-only-specific-parts">Install only specific parts</a></li>
-    <li><a href="#only-update-niri-configuration">Only update Niri configuration</a></li>
-    <li><a href="#dotfiles-and-niri-update">Dotfiles and Niri update</a></li>
-    <li><a href="#check-your-setup">Check your setup</a></li>
-  </ul>
-</nav>
-
-
-
-  </div>
-</aside>
-
- 
-  </main>
-
-  
+<footer>
+<p><a href="https://github.com/c4software/dotarchy">Dépôt GitHub</a></p>
+</footer>
+</main>
 </body>
-
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
