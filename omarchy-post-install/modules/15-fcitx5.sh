@@ -14,13 +14,24 @@
 # Réactiver :
 #   systemctl --user unmask --now omarchy-fcitx5.service
 #   rm ~/.config/environment.d/10-omarchy-fcitx.conf
+source "$(dirname "${BASH_SOURCE[0]}")/../lib.sh"
 
-set -euo pipefail
+setup() {
+  set -euo pipefail
 
-systemctl --user mask --now omarchy-fcitx5.service
+  systemctl --user mask --now omarchy-fcitx5.service
 
-mkdir -p ~/.config/environment.d
-ln -sfn /dev/null ~/.config/environment.d/10-omarchy-fcitx.conf
-rm -f ~/.config/environment.d/90-no-fcitx.conf # ancienne version de ce module, sans effet
+  mkdir -p ~/.config/environment.d
+  ln -sfn /dev/null ~/.config/environment.d/10-omarchy-fcitx.conf
+  rm -f ~/.config/environment.d/90-no-fcitx.conf # ancienne version de ce module, sans effet
 
-systemctl --user unset-environment INPUT_METHOD QT_IM_MODULE XMODIFIERS SDL_IM_MODULE
+  systemctl --user unset-environment INPUT_METHOD QT_IM_MODULE XMODIFIERS SDL_IM_MODULE
+}
+
+check() {
+  unit_is masked omarchy-fcitx5.service --user
+  is_link /dev/null ~/.config/environment.d/10-omarchy-fcitx.conf
+  [ ! -e ~/.config/environment.d/90-no-fcitx.conf ] || todo "à retirer : ~/.config/environment.d/90-no-fcitx.conf"
+}
+
+run "$@"
